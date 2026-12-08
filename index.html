@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Le Catalogue de Noël de Marc &amp; Luc (Noël 2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FDFBF7;
+      background-image: radial-gradient(#E5DEC9 1px, transparent 1px);
+      background-size: 24px 24px;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    h1, h2, h3, .font-title {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="text-slate-800 pb-24">
+  <header class="sticky top-0 z-30 bg-gradient-to-r from-red-700 via-red-600 to-emerald-800 text-white shadow-lg border-b-4 border-amber-400">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-3xl sm:text-4xl drop-shadow">🎄</span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-bold tracking-wide text-amber-100 leading-tight">Le Catalogue de Noël</h1>
+              <span class="text-[11px] sm:text-xs font-extrabold bg-white/15 border border-white/25 px-2 py-0.5 rounded-full text-amber-200">Marc &amp; Luc • 2026</span>
+            </div>
+            <p class="text-xs sm:text-sm text-red-100 font-medium">Choisis tes cadeaux préférés avec ❤️ et ton N°1 avec ⭐</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openCustomModal()" class="bg-amber-400 hover:bg-amber-300 text-red-950 font-bold text-xs sm:text-sm px-3 py-2 rounded-2xl shadow-md">➕ Autre idée</button>
+          <button type="button" onclick="handleParentClick()" class="bg-emerald-950/60 hover:bg-emerald-950/80 border border-amber-300/60 text-amber-100 font-bold text-xs sm:text-sm px-3 py-2 rounded-2xl">👨‍👩‍👦 Parents</button>
+        </div>
+      </div>
+
+      <div class="bg-black/25 border border-white/20 rounded-2xl px-3.5 py-2 mb-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="font-bold">
+          <span class="uppercase tracking-wide text-amber-300 text-xs">Estimatif budget</span>
+          <span id="headerBudgetText" class="font-extrabold text-white ml-2">0,00 € • Marc : 0,00 € • Luc : 0,00 € • Commun : 0,00 €</span>
+        </div>
+        <div class="flex items-center gap-1 bg-white/15 p-1 rounded-xl">
+          <button type="button" id="btnCurrEur" onclick="setCurrency('EUR')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold">EUR (€)</button>
+          <button type="button" id="btnCurrMyr" onclick="setCurrency('MYR')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold">MYR (RM)</button>
+        </div>
+      </div>
+
+      <div id="profileBar" class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
+        <button type="button" onclick="setProfile('marc')" id="btn-profile-marc" class="profile-tab flex flex-col justify-between gap-1.5 py-2.5 px-3 sm:px-4 rounded-2xl font-bold transition-all border-2 text-left">
+          <div class="flex items-center justify-between w-full">
+            <span>👦 Marc (7 ans)</span>
+            <span id="score-badge-marc" class="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-black/20">0 / 4</span>
+          </div>
+          <div id="gauge-marc" class="grid grid-cols-4 gap-1.5 w-full"></div>
+          <div id="count-marc" class="text-[11px] opacity-95 font-semibold">0 case(s) perso + 0 commun</div>
+        </button>
+
+        <button type="button" onclick="setProfile('luc')" id="btn-profile-luc" class="profile-tab flex flex-col justify-between gap-1.5 py-2.5 px-3 sm:px-4 rounded-2xl font-bold transition-all border-2 text-left">
+          <div class="flex items-center justify-between w-full">
+            <span>🧒 Luc (5 ans)</span>
+            <span id="score-badge-luc" class="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-black/20">0 / 4</span>
+          </div>
+          <div id="gauge-luc" class="grid grid-cols-4 gap-1.5 w-full"></div>
+          <div id="count-luc" class="text-[11px] opacity-95 font-semibold">0 case(s) perso + 0 commun</div>
+        </button>
+
+        <button type="button" onclick="setProfile('commun')" id="btn-profile-commun" class="profile-tab flex flex-col justify-between gap-1.5 py-2.5 px-3 sm:px-4 rounded-2xl font-bold transition-all border-2 text-left">
+          <div class="flex items-center justify-between w-full">
+            <span>👨‍👩‍👦 Pour nous deux</span>
+            <span id="score-badge-commun" class="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-black/20">0 commun</span>
+          </div>
+          <div class="text-xs opacity-95 font-semibold">1 place Marc + 1 place Luc par cadeau</div>
+          <div id="count-commun" class="text-[11px] opacity-95 font-semibold">Partagé entre Marc et Luc</div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="childView" class="max-w-7xl mx-auto px-3 sm:px-6 pt-4">
+    <div class="mb-4 bg-amber-100 border-2 border-amber-300 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold text-amber-950">
+      🎅 <span class="uppercase text-red-700 font-extrabold">Règle :</span> 4 cadeaux maximum par enfant. Un cadeau <strong>Pour nous deux</strong> compte pour <strong>1 place chez Marc et 1 place chez Luc</strong>. Les options prennent 1, 2 ou 3 cases.
+    </div>
+    <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-4" id="categoryTabs"></div>
+    <div id="activeProfileBanner" class="mb-5 p-3.5 rounded-2xl border-2 flex flex-wrap items-center justify-between gap-2 shadow-sm"></div>
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
+  </main>
+
+  <section id="parentView" class="hidden max-w-6xl mx-auto px-3 sm:px-6 pt-6">
+    <div class="bg-white rounded-3xl shadow-xl border-2 border-slate-200 p-4 sm:p-6 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+        <div>
+          <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full mb-1">ESPACE PARENTS • ACCÈS LIBRE</span>
+          <h2 class="text-2xl font-bold text-slate-800">Récapitulatif, Options, Liens &amp; Export</h2>
+          <p class="text-sm text-slate-500">Taux indicatif : 1 € ≈ 4,70 RM • Chaque option définit le nombre de cases (1 à 3) et l'estimatif de prix.</p>
+        </div>
+        <button type="button" onclick="exitParentMode()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-2.5 rounded-2xl shadow">🎁 Retour au Catalogue</button>
+      </div>
+
+      <div class="flex gap-2 mb-5">
+        <button type="button" id="btnPriceOfficial" onclick="setPriceMode('official')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold">🏬 Prix Officiels</button>
+        <button type="button" id="btnPriceOptimized" onclick="setPriceMode('optimized')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold">⚡ Alternatives / 12.12</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6" id="budgetSummaryCards"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6" id="parentListsContainer"></div>
+
+      <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <h3 class="font-bold text-emerald-950 text-lg">💬 Message prêt à envoyer sur WhatsApp</h3>
+          <div class="flex gap-2">
+            <button type="button" onclick="copyWhatsAppMessage()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm">📋 Copier le message</button>
+            <button type="button" onclick="resetAllSelections()" class="bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 font-bold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm">🔄 Réinitialiser</button>
+          </div>
+        </div>
+        <textarea id="whatsappOutput" rows="11" readonly class="w-full bg-white border border-emerald-300 rounded-xl p-3 text-xs sm:text-sm font-mono text-slate-700"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-amber-400">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xl font-bold text-slate-800">✨ Ajouter une autre idée</h3>
+        <button type="button" onclick="closeCustomModal()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nom du cadeau (réel)</label>
+          <input type="text" id="customTitle" class="w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Pour qui ?</label>
+          <select id="customTarget" class="w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold bg-white">
+            <option value="marc">👦 Marc (7 ans)</option>
+            <option value="luc">🧒 Luc (5 ans)</option>
+            <option value="commun">👨‍👩‍👦 Pour nous deux (Commun)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Cases prises</label>
+          <select id="customSlots" class="w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold bg-white">
+            <option value="1">1 case (standard)</option>
+            <option value="2">2 cases (gros / cher)</option>
+            <option value="3">3 cases (très gros / cher)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Estimatif (€)</label>
+          <input type="number" id="customPriceEur" value="25" min="5" max="300" class="w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Lien boutique (optionnel)</label>
+          <input type="url" id="customLink" placeholder="https://..." class="w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold">
+        </div>
+      </div>
+      <div class="flex gap-2 mt-5">
+        <button type="button" onclick="closeCustomModal()" class="flex-1 py-3 rounded-xl font-bold bg-slate-100 text-slate-600">Annuler</button>
+        <button type="button" onclick="saveCustomItem()" class="flex-1 py-3 rounded-xl font-bold bg-amber-400 text-red-950">Ajouter ❤️ à la liste</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EUR_TO_MYR = 4.70;
+    const MAX_SLOTS = 4;
+    const CATEGORIES = [
+      { id: 'all', label: 'Tous', icon: '🎁' },
+      { id: 'lego', label: 'Construction & LEGO', icon: '🧱' },
+      { id: 'figurines', label: 'Figurines & Pokémon', icon: '⚡' },
+      { id: 'jeux', label: 'Jeux de Société & Famille', icon: '🎲' },
+      { id: 'circuits', label: 'Circuits & Pistes', icon: '🏁' },
+      { id: 'livres', label: 'Livres, BD & Anglais', icon: '📚' }
+    ];
+    const ITEMS = [
+      { id: 'lego-60503', category: 'lego', age: '5-7 ans', title: 'LEGO City Hélicoptère Garde-Côtes (60503)', desc: 'Hélicoptère maritime avec figurines.', icon: '🚁', options: [
+        { id: 'o1', label: 'Boîte officielle (1 case)', slots: 1, officialEur: 55, altEur: 42, link: 'https://www.lego.com/fr-fr', altLink: 'https://shopee.com.my' },
+        { id: 'o2', label: 'Pack étendu (2 cases)', slots: 2, officialEur: 75, altEur: 58, link: 'https://www.lego.com/fr-fr', altLink: 'https://shopee.com.my' }
+      ]},
+      { id: 'lego-60504', category: 'lego', age: '7+ ans', title: 'LEGO City Bateau d\'Exploration / Garde-Côtes (60504)', desc: 'Grand navire d\'exploration et sauvetage.', icon: '🚢', options: [
+        { id: 'o1', label: 'Set standard (2 cases)', slots: 2, officialEur: 102, altEur: 83, link: 'https://www.lego.com/fr-fr', altLink: 'https://shopee.com.my' },
+        { id: 'o2', label: 'Édition complète (3 cases)', slots: 3, officialEur: 125, altEur: 98, link: 'https://www.lego.com/fr-fr', altLink: 'https://shopee.com.my' }
+      ]},
+      { id: 'lego-60469', category: 'lego', age: '5-8 ans', title: 'LEGO City La Gare Centrale (60469 - Grand Set)', desc: 'Grande gare ferroviaire pour jouer à deux.', icon: '🚆', options: [
+        { id: 'o1', label: 'Set Gare Centrale (2 cases)', slots: 2, officialEur: 94, altEur: 75, link: 'https://www.lego.com/fr-fr', altLink: 'https://shopee.com.my' },
+        { id: 'o2', label: 'Gare + rails (3 cases)', slots: 3, officialEur: 118, altEur: 92, link: 'https://www.lego.com/fr-fr', altLink: 'https://shopee.com.my' }
+      ]},
+      { id: 'fig-pokemon', category: 'figurines', age: '5-8 ans', title: 'Figurines Pokémon Articulées & Coffret Dresseur', desc: 'Figurines articulées variées.', icon: '⚡', options: [
+        { id: 'o1', label: 'Duo figurines (1 case)', slots: 1, officialEur: 24, altEur: 15, link: 'https://www.amazon.fr', altLink: 'https://shopee.com.my' },
+        { id: 'o2', label: 'Coffret complet (2 cases)', slots: 2, officialEur: 48, altEur: 32, link: 'https://www.amazon.fr', altLink: 'https://shopee.com.my' }
+      ]},
+      { id: 'fig-marvel-sw', category: 'figurines', age: '7+ ans', title: 'Figurines Articulées Marvel Legends / Star Wars Black Series & Vintage Collection', desc: 'Figurines articulées détaillées.', icon: '🦸', options: [
+        { id: 'o1', label: '1 figurine articulée (1 case)', slots: 1, officialEur: 32, altEur: 22, link: 'https://www.amazon.fr', altLink: 'https://shopee.com.my' },
+        { id: 'o2', label: '2 figurines articulées (2 cases)', slots: 2, officialEur: 62, altEur: 42, link: 'https://www.amazon.fr', altLink: 'https://shopee.com.my' }
+      ]},
+      { id: 'fig-hp-playmo', category: 'figurines', age: '5-8 ans', title: 'Harry Potter Wizarding World / Magical Minis & Playmobil Aventure', desc: 'Univers Wizarding World et Playmobil.', icon: '🪄', options: [
+        { id: 'o1', label: 'Coffret découverte (1 case)', slots: 1, officialEur: 28, altEur: 20, link: 'https://www.amazon.fr', altLink: 'https://shopee.com.my' },
+        { id: 'o2', label: 'Grand set (2 cases)', slots: 2, officialEur: 56, altEur: 41, link: 'https://www.playmobil.fr', altLink: 'https://shopee.com.my' }
+      ]},
+      { id: 'circuit-carrera', category: 'circuits', age: '6+ ans', title: 'Circuit Électrique Carrera GO!!! / Slot Car (sans voiture télécommandée)', desc: 'Circuit slot car filaire sans voiture RC.', icon: '🏎️', options: [
+        { id: 'o1', label: 'Circuit Carrera GO!!! (2 cases)', slots: 2, officialEur: 68, altEur: 52, link: 'https://www.amazon.fr', altLink: 'https://shopee.com.my' },
+        { id: 'o2', label: 'Grand circuit (3 cases)', slots: 3, officialEur: 98, altEur: 76, link: 'https://www.amazon.fr', altLink: 'https://shopee.com.my' }
+      ]},
+      { id: 'piste-hw', category: 'circuits', age: '5-8 ans', title: 'Piste Non Électrique Hot Wheels / Gravité (sans voiture télécommandée)', desc: 'Piste gravité et lanceurs sans voiture RC.', icon: '🎢', options: [
+        { id: 'o1', label: 'Piste gravité (1 case)', slots: 1, officialEur: 34, altEur: 24, link: 'https://www.amazon.fr', altLink: 'https://shopee.com.my' },
+        { id: 'o2', label: 'Grande piste (2 cases)', slots: 2, officialEur: 64, altEur: 46, link: 'https://www.amazon.fr', altLink: 'https://shopee.com.my' }
+      ]},
+      { id: 'livres-fr-en', category: 'livres', age: '5-8 ans', title: 'Livres, BD Françaises & Albums Anglais (Lireka / Amazon / Kinokuniya)', desc: 'Sélection lecture FR et EN.', icon: '📚', options: [
+        { id: 'o1', label: '1 à 2 livres / BD (1 case)', slots: 1, officialEur: 18, altEur: 14, link: 'https://www.lireka.com', altLink: 'https://www.amazon.fr' },
+        { id: 'o2', label: 'Lot lecture FR + EN (2 cases)', slots: 2, officialEur: 36, altEur: 28, link: 'https://www.lireka.com', altLink: 'https://www.kinokuniya.com.my' }
+      ]}
+    ];
+
+    const state = {
+      profile: 'marc', category: 'all', currency: 'EUR', priceMode: 'official',
+      selections: { marc: [], luc: [], commun: [] },
+      topPick: { marc: null, luc: null, commun: null },
+      selectedOptions: Object.fromEntries(ITEMS.map(i => [i.id, i.options[0].id])),
+      customItems: []
+    };
+
+    const allItems = () => [...ITEMS, ...state.customItems];
+    const getItem = (id) => allItems().find(i => i.id === id);
+    const getOpt = (item) => item.options.find(o => o.id === state.selectedOptions[item.id]) || item.options[0];
+    const getEur = (item, opt) => state.priceMode === 'official' ? opt.officialEur : opt.altEur;
+    const fmt = (eur) => state.currency === 'EUR' ? `${eur.toFixed(2).replace('.', ',')} €` : `${Math.round(eur * EUR_TO_MYR)} RM`;
+
+    function getPersonalSlots(child) {
+      return state.selections[child].reduce((s, id) => s + (getItem(id) ? getOpt(getItem(id)).slots : 0), 0);
+    }
+    function getCommunSlots() {
+      return state.selections.commun.reduce((s, id) => s + (getItem(id) ? getOpt(getItem(id)).slots : 0), 0);
+    }
+    function getTotalSlots(child) {
+      return getPersonalSlots(child) + getCommunSlots();
+    }
+    function canFit(target, added, excludeId = null) {
+      if (target === 'commun') {
+        const curComm = state.selections.commun.reduce((s, id) => id === excludeId ? s : s + (getItem(id) ? getOpt(getItem(id)).slots : 0), 0);
+        return (getPersonalSlots('marc') + curComm + added <= MAX_SLOTS) && (getPersonalSlots('luc') + curComm + added <= MAX_SLOTS);
+      }
+      const curPerso = state.selections[target].reduce((s, id) => id === excludeId ? s : s + (getItem(id) ? getOpt(getItem(id)).slots : 0), 0);
+      return curPerso + getCommunSlots() + added <= MAX_SLOTS;
+    }
+
+    function setCurrency(c) { state.currency = c; renderAll(); }
+    function setProfile(p) { state.profile = p; renderAll(); }
+    function setCategory(c) { state.category = c; renderAll(); }
+    function setPriceMode(m) { state.priceMode = m; renderAll(); }
+
+    function onOptionChange(id, optId) {
+      const opt = getItem(id).options.find(o => o.id === optId);
+      if (!opt) return;
+      for (const p of ['marc', 'luc', 'commun']) {
+        if (state.selections[p].includes(id) && !canFit(p, opt.slots, id)) {
+          alert('Limite de 4 cases atteinte pour cette option.');
+          renderAll();
+          return;
+        }
+      }
+      state.selectedOptions[id] = optId;
+      renderAll();
+    }
+
+    function toggleLike(id) {
+      const t = state.profile;
+      const list = state.selections[t];
+      const idx = list.indexOf(id);
+      if (idx !== -1) {
+        list.splice(idx, 1);
+        if (state.topPick[t] === id) state.topPick[t] = null;
+      } else {
+        const slots = getOpt(getItem(id)).slots;
+        if (!canFit(t, slots)) { alert('Limite de 4 cases atteinte.'); return; }
+        list.push(id);
+      }
+      renderAll();
+    }
+
+    function toggleTopPick(id) {
+      const t = state.profile;
+      if (!state.selections[t].includes(id)) {
+        const slots = getOpt(getItem(id)).slots;
+        if (!canFit(t, slots)) { alert('Limite de 4 cases atteinte.'); return; }
+        state.selections[t].push(id);
+      }
+      state.topPick[t] = state.topPick[t] === id ? null : id;
+      renderAll();
+    }
+
+    function handleParentClick() {
+      document.getElementById('childView').classList.add('hidden');
+      document.getElementById('parentView').classList.remove('hidden');
+      renderAll();
+    }
+    function exitParentMode() {
+      document.getElementById('parentView').classList.add('hidden');
+      document.getElementById('childView').classList.remove('hidden');
+      renderAll();
+    }
+    function openCustomModal() { document.getElementById('customModal').classList.remove('hidden'); }
+    function closeCustomModal() { document.getElementById('customModal').classList.add('hidden'); }
+    function saveCustomItem() {
+      const title = document.getElementById('customTitle').value.trim();
+      const target = document.getElementById('customTarget').value;
+      const slots = parseInt(document.getElementById('customSlots').value, 10) || 1;
+      const price = parseFloat(document.getElementById('customPriceEur').value) || 20;
+      const link = document.getElementById('customLink').value.trim() || 'https://www.amazon.fr';
+      if (!title || !canFit(target, slots)) return;
+      const id = 'custom-' + Date.now();
+      state.customItems.push({ id, category: 'jeux', age: 'Tous', title, desc: 'Idée ajoutée.', icon: '✨', options: [
+        { id: 'o1', label: `Option (${slots} case${slots > 1 ? 's' : ''})`, slots, officialEur: price, altEur: Math.max(5, Math.round(price * 0.8)), link, altLink: link }
+      ]});
+      state.selectedOptions[id] = 'o1';
+      state.selections[target].push(id);
+      document.getElementById('customTitle').value = '';
+      closeCustomModal();
+      renderAll();
+    }
+
+    function budgets() {
+      const sum = (arr) => arr.reduce((a, id) => a + (getItem(id) ? getEur(getItem(id), getOpt(getItem(id))) : 0), 0);
+      const mOnly = sum(state.selections.marc), lOnly = sum(state.selections.luc), comm = sum(state.selections.commun);
+      return { marc: mOnly + comm / 2, luc: lOnly + comm / 2, commun: comm, total: mOnly + lOnly + comm };
+    }
+
+    function renderAll() {
+      const b = budgets();
+      document.getElementById('headerBudgetText').textContent = `${fmt(b.total)} • Marc : ${fmt(b.marc)} • Luc : ${fmt(b.luc)} • Commun : ${fmt(b.commun)}`;
+      document.getElementById('btnCurrEur').className = `px-2.5 py-1 rounded-lg text-xs font-extrabold ${state.currency === 'EUR' ? 'bg-amber-400 text-red-950' : 'text-white/80'}`;
+      document.getElementById('btnCurrMyr').className = `px-2.5 py-1 rounded-lg text-xs font-extrabold ${state.currency === 'MYR' ? 'bg-amber-400 text-red-950' : 'text-white/80'}`;
+
+      ['marc', 'luc'].forEach(c => {
+        const active = state.profile === c;
+        document.getElementById(`btn-profile-${c}`).className = `profile-tab flex flex-col justify-between gap-1.5 py-2.5 px-3 sm:px-4 rounded-2xl font-bold border-2 text-left ${active ? 'bg-white text-slate-900 border-amber-300 shadow-lg' : 'bg-white/15 text-white border-white/25'}`;
+        document.getElementById(`score-badge-${c}`).textContent = `${getTotalSlots(c)} / 4`;
+        document.getElementById(`count-${c}`).textContent = `${getPersonalSlots(c)} case(s) perso + ${getCommunSlots()} commun`;
+        let g = '';
+        for (let i = 0; i < MAX_SLOTS; i++) {
+          let cls = active ? 'bg-slate-200' : 'bg-white/25';
+          if (i < getPersonalSlots(c)) cls = 'bg-emerald-500';
+          else if (i < getTotalSlots(c)) cls = 'bg-amber-400';
+          g += `<div class="h-2.5 rounded-full ${cls}"></div>`;
+        }
+        document.getElementById(`gauge-${c}`).innerHTML = g;
+      });
+      document.getElementById('btn-profile-commun').className = `profile-tab flex flex-col justify-between gap-1.5 py-2.5 px-3 sm:px-4 rounded-2xl font-bold border-2 text-left ${state.profile === 'commun' ? 'bg-white text-slate-900 border-amber-300 shadow-lg' : 'bg-white/15 text-white border-white/25'}`;
+      document.getElementById('score-badge-commun').textContent = `${state.selections.commun.length} commun`;
+
+      document.getElementById('categoryTabs').innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat.id;
+        return `<button type="button" onclick="setCategory('${cat.id}')" class="shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border-2 ${active ? 'bg-red-700 text-white border-red-800' : 'bg-white text-slate-700 border-slate-200'}">${cat.icon} ${cat.label}</button>`;
+      }).join('');
+
+      const top = state.topPick[state.profile] ? getItem(state.topPick[state.profile])?.title : 'aucun';
+      document.getElementById('activeProfileBanner').className = 'mb-5 p-3.5 rounded-2xl border-2 bg-amber-50 border-amber-200 text-amber-950 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold';
+      document.getElementById('activeProfileBanner').innerHTML = `<div>PROFIL ACTIF : ${state.profile.toUpperCase()} • ${state.selections[state.profile].length} choisi • N°1 : ${top}</div><div>Règle : 4 cases max / enfant</div>`;
+
+      const list = state.category === 'all' ? allItems() : allItems().filter(i => i.category === state.category);
+      document.getElementById('productsGrid').innerHTML = list.map(item => {
+        const opt = getOpt(item);
+        const liked = state.selections[state.profile].includes(item.id);
+        const isTop = state.topPick[state.profile] === item.id;
+        const url = state.priceMode === 'official' ? opt.link : (opt.altLink || opt.link);
+        return `
+          <article class="bg-white rounded-3xl border-2 ${liked ? 'border-red-400 shadow-lg' : 'border-slate-200'} p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between text-[11px] font-extrabold mb-2"><span class="px-2.5 py-1 rounded-full bg-slate-100">${item.category}</span><span class="px-2.5 py-1 rounded-full bg-amber-100">${item.age}</span></div>
+              <div class="bg-amber-50 rounded-2xl py-4 mb-3 text-center text-4xl">${item.icon}</div>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 mb-1">${item.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mb-3">${item.desc}</p>
+              <div class="space-y-1.5 mb-4">
+                ${item.options.map(o => `<label class="flex items-center justify-between p-2 rounded-xl border text-xs font-bold cursor-pointer ${opt.id === o.id ? 'bg-amber-50 border-amber-400' : 'bg-slate-50 border-slate-200'}"><span class="flex items-center gap-2"><input type="radio" name="opt-${item.id}" ${opt.id === o.id ? 'checked' : ''} onchange="onOptionChange('${item.id}', '${o.id}')"><span>${o.label}</span></span><span>${o.slots} case(s)</span></label>`).join('')}
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <div class="flex justify-between text-xs font-bold"><span>Estimatif : <strong>${fmt(getEur(item, opt))}</strong></span><a href="${url}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline">Lien boutique ↗</a></div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="toggleLike('${item.id}')" class="py-2 rounded-xl font-extrabold text-xs sm:text-sm ${liked ? 'bg-red-600 text-white' : 'bg-red-50 text-red-700 border border-red-200'}">${liked ? '❤️ Retenu' : '🤍 J\'aime'}</button>
+                <button type="button" onclick="toggleTopPick('${item.id}')" class="py-2 rounded-xl font-extrabold text-xs sm:text-sm ${isTop ? 'bg-amber-400 text-red-950' : 'bg-amber-50 text-amber-900 border border-amber-200'}">⭐ N°1</button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+
+      document.getElementById('btnPriceOfficial').className = `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold ${state.priceMode === 'official' ? 'bg-amber-400 text-red-950' : 'text-slate-600 bg-slate-100'}`;
+      document.getElementById('btnPriceOptimized').className = `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold ${state.priceMode === 'optimized' ? 'bg-emerald-600 text-white' : 'text-slate-600 bg-slate-100'}`;
+      document.getElementById('budgetSummaryCards').innerHTML = `
+        <div class="bg-slate-50 border rounded-2xl p-4"><div class="text-xs font-bold text-slate-500">TOTAL ESTIMÉ</div><div class="text-xl font-extrabold">${b.total.toFixed(2).replace('.', ',')} €</div><div class="text-xs">≈ ${Math.round(b.total * EUR_TO_MYR)} RM</div></div>
+        <div class="bg-blue-50 border rounded-2xl p-4"><div class="text-xs font-bold text-blue-700">MARC (7 ANS)</div><div class="text-xl font-extrabold">${b.marc.toFixed(2).replace('.', ',')} €</div><div class="text-xs">${getTotalSlots('marc')} / 4 cases</div></div>
+        <div class="bg-orange-50 border rounded-2xl p-4"><div class="text-xs font-bold text-orange-700">LUC (5 ANS)</div><div class="text-xl font-extrabold">${b.luc.toFixed(2).replace('.', ',')} €</div><div class="text-xs">${getTotalSlots('luc')} / 4 cases</div></div>
+        <div class="bg-purple-50 border rounded-2xl p-4"><div class="text-xs font-bold text-purple-700">POUR NOUS DEUX</div><div class="text-xl font-extrabold">${b.commun.toFixed(2).replace('.', ',')} €</div><div class="text-xs">${state.selections.commun.length} commun(s)</div></div>`;
+
+      document.getElementById('parentListsContainer').innerHTML = ['marc', 'luc', 'commun'].map(k => {
+        const rows = state.selections[k].map(id => {
+          const it = getItem(id), o = getOpt(it), e = getEur(it, o);
+          return `<li class="p-2.5 rounded-xl bg-slate-50 border text-xs"><strong>${state.topPick[k] === id ? '⭐ ' : ''}${it.title}</strong><br>${o.label} • ${o.slots} case(s) • ${e.toFixed(2).replace('.', ',')} €</li>`;
+        }).join('') || '<li class="text-xs text-slate-400">Aucun choix.</li>';
+        return `<div class="border rounded-2xl p-4"><h4 class="font-extrabold mb-2">${k.toUpperCase()}</h4><ul class="space-y-2">${rows}</ul></div>`;
+      }).join('');
+
+      const waBlock = (k, lbl) => !state.selections[k].length ? `${lbl} : aucun choix` : `${lbl} :\n` + state.selections[k].map(id => {
+        const it = getItem(id), o = getOpt(it), e = getEur(it, o);
+        return `  - ${it.title} [${o.label}, ${o.slots} case(s), ${e.toFixed(2).replace('.', ',')} €]${state.topPick[k] === id ? ' ⭐ N°1' : ''}`;
+      }).join('\n');
+
+      document.getElementById('whatsappOutput').value = [
+        `🎄 Catalogue de Noël Marc & Luc (2026) — ${state.priceMode === 'official' ? 'Prix Officiels' : 'Alternatives / 12.12'}`,
+        '',
+        waBlock('marc', '👦 Marc (7 ans)'),
+        waBlock('luc', '🧒 Luc (5 ans)'),
+        waBlock('commun', '👨‍👩‍👦 Pour nous deux'),
+        '',
+        `💶 Total estimé : ${b.total.toFixed(2).replace('.', ',')} € (≈ ${Math.round(b.total * EUR_TO_MYR)} RM)`
+      ].join('\n');
+    }
+
+    function copyWhatsAppMessage() {
+      const el = document.getElementById('whatsappOutput');
+      el.select();
+      document.execCommand('copy');
+      alert('Message copié.');
+    }
+    function resetAllSelections() {
+      state.selections = { marc: [], luc: [], commun: [] };
+      state.topPick = { marc: null, luc: null, commun: null };
+      renderAll();
+    }
+    renderAll();
+  </script>
+</body>
+</html>
