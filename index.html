@@ -155,13 +155,8 @@
       >
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
-                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
-                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
-                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
-              </svg>
+            <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0 text-xl">
+              🚀
             </div>
             <div>
               <div class="font-extrabold text-base text-slate-900">Marc (7 ans)</div>
@@ -195,10 +190,8 @@
       >
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-3l-2 4h3v4h-6v-4l2-4H8a4 4 0 0 1-4-4V8a2 2 0 0 1 2-2h2l2-2h4l2 2h2z"/>
-              </svg>
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-xl">
+              🦖
             </div>
             <div>
               <div class="font-extrabold text-base text-slate-900">Luc (5 ans)</div>
@@ -232,13 +225,8 @@
       >
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 text-xl">
+              👨‍👩‍👦
             </div>
             <div>
               <div class="font-extrabold text-base text-slate-900">Pour nous deux</div>
@@ -306,8 +294,8 @@
 
       <div id="empty-state" class="hidden rounded-3xl bg-white border border-slate-200 p-10 text-center space-y-2">
         <div class="text-3xl">🎁</div>
-        <h2 class="font-extrabold text-slate-900 text-base">Aucun cadeau dans ce filtre</h2>
-        <p class="text-sm text-slate-500">Choisis une autre thématique ou ajoute une idée avec « + Autre idée ».</p>
+        <h2 class="font-extrabold text-slate-900 text-base">Aucun cadeau affiché dans ce filtre</h2>
+        <p class="text-sm text-slate-500">Choisis une autre thématique, coche des cadeaux visibles dans l’Espace Parents ou ajoute une idée avec « + Autre idée ».</p>
       </div>
     </section>
   </main>
@@ -323,10 +311,10 @@
             <span>1 € ≈ 4,70 RM</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-slate-900">
-            Espace Parents — Budgets &amp; Récapitulatif
+            Espace Parents — Visibilité Enfants, Budgets &amp; Récapitulatif
           </h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Consultez les budgets en Prix Officiels (€) ou Shopee 12.12 / Dupes (RM &amp; €) et exportez la liste vers WhatsApp.
+            Cochez les cadeaux à afficher dans la navigation des enfants (ex. : 8 à 10 choix présélectionnés), consultez les budgets et exportez vers WhatsApp.
           </p>
         </div>
 
@@ -392,9 +380,76 @@
         </div>
       </div>
 
-      <!-- Listes détaillées par profil -->
+      <!-- Listes détaillées des sélections par profil -->
       <div id="parents-lists-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <!-- Injecté dynamiquement -->
+      </div>
+
+      <!-- Sélection des cadeaux visibles côté enfants (8 à 10 choix) -->
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200/80 pb-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-sm sm:text-base font-black text-slate-900">
+                👁️ Cadeaux affichés dans la navigation des enfants
+              </h3>
+              <span id="visible-count-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-sapin-900 text-noel-gold">
+                0 / 0 affichés
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Cochez uniquement les cadeaux visibles pour Marc et Luc (idéalement <strong>8 à 10 choix</strong> pour qu'ils puissent en retenir 4 sans être submergés). Masquer un cadeau déjà choisi le retire de leur sélection.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <button
+              id="btn-vis-all"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-extrabold text-slate-800 cursor-pointer"
+            >
+              Tout afficher
+            </button>
+            <button
+              id="btn-vis-none"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-extrabold text-slate-800 cursor-pointer"
+            >
+              Tout masquer
+            </button>
+            <button
+              id="btn-vis-8"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold cursor-pointer"
+            >
+              8 choix équilibrés
+            </button>
+            <button
+              id="btn-vis-10"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-sapin-900 hover:bg-sapin-800 text-white text-xs font-extrabold cursor-pointer"
+            >
+              10 choix équilibrés
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtre rapide de la liste parent -->
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="parent-vis-filter" class="text-xs font-bold text-slate-700">Filtrer la liste :</label>
+          <select id="parent-vis-filter" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800">
+            <option value="all">Tous les cadeaux du catalogue</option>
+            <option value="visible">Uniquement affichés aux enfants</option>
+            <option value="hidden">Uniquement masqués</option>
+            <option value="marc">Profil Marc (7 ans)</option>
+            <option value="luc">Profil Luc (5 ans)</option>
+            <option value="commun">Profil Pour nous deux</option>
+          </select>
+        </div>
+
+        <div id="parents-visibility-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[520px] overflow-y-auto pr-1">
+          <!-- Injecté dynamiquement -->
+        </div>
       </div>
 
       <!-- Export WhatsApp Famille France -->
@@ -490,26 +545,40 @@
               <option value="Construction & LEGO">Construction &amp; LEGO</option>
               <option value="Univers Pokémon & Figurines d'Aventure">Univers Pokémon &amp; Figurines d'Aventure</option>
               <option value="Jeux de Société & Défis en Famille">Jeux de Société &amp; Défis en Famille</option>
-              <option value="Véhicules, Circuits & Action">Véhicules, Circuits &amp; Action</option>
-              <option value="Livres, BD, Premières Lectures & Dessin">Livres, BD, Premières Lectures &amp; Dessin</option>
+              <option value="Circuits & Action">Circuits &amp; Action</option>
+              <option value="Livres, BD, Contes & Anglais">Livres, BD, Contes &amp; Anglais</option>
               <option value="Coloriage & Dessin">Coloriage &amp; Dessin</option>
             </select>
           </div>
         </div>
 
-        <div>
-          <label for="idea-budget" class="block text-xs font-bold text-slate-700 mb-1">
-            Budget estimé en € <span class="text-slate-400 font-normal">(optionnel)</span>
-          </label>
-          <input
-            id="idea-budget"
-            type="number"
-            min="0"
-            max="500"
-            step="0.5"
-            placeholder="Ex. : 25"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-sapin-800 outline-none text-sm"
-          />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="idea-budget" class="block text-xs font-bold text-slate-700 mb-1">
+              Budget estimé en € <span class="text-slate-400 font-normal">(optionnel)</span>
+            </label>
+            <input
+              id="idea-budget"
+              type="number"
+              min="0"
+              max="500"
+              step="0.5"
+              placeholder="Ex. : 25"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-sapin-800 outline-none text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="idea-image" class="block text-xs font-bold text-slate-700 mb-1">
+              URL photo <span class="text-slate-400 font-normal">(optionnel)</span>
+            </label>
+            <input
+              id="idea-image"
+              type="url"
+              placeholder="https://..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-sapin-800 outline-none text-sm"
+            />
+          </div>
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-2">
@@ -526,7 +595,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'catalogue_noel_marc_luc_2026_v4';
+      const STORAGE_KEY = 'catalogue_noel_marc_luc_2026_v7_parent_visibility';
       const RM_PER_EUR = 4.7;
       const MAX_GIFTS_PER_CHILD = 4;
 
@@ -540,67 +609,51 @@
         { id: 'Coloriage & Dessin', label: 'Coloriage & Dessin', icon: '🎨' }
       ];
 
-      function renderArtworkSvg(kind) {
-        switch (kind) {
-          case 'rocket':
-            return `<svg class="w-16 h-16 text-sky-700" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M32 8c9 7 14 18 14 30H18c0-12 5-23 14-30z" fill="currentColor" fill-opacity="0.14"/>
-              <circle cx="32" cy="26" r="5" fill="white"/>
-              <path d="M18 32l-7 8v8l7-4M46 32l7 8v8l-7-4M26 38v10M38 38v10" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>`;
-          case 'dragon':
-            return `<svg class="w-16 h-16 text-red-700" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M14 44c6-12 18-24 34-28l-4 10 10-2c-4 10-14 18-26 20l-14 8v-8z" fill="currentColor" fill-opacity="0.14" stroke-linejoin="round"/>
-              <circle cx="42" cy="21" r="2.2" fill="currentColor"/>
-            </svg>`;
-          case 'blocks':
-            return `<svg class="w-16 h-16 text-amber-700" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-              <rect x="12" y="24" width="40" height="24" rx="5" fill="currentColor" fill-opacity="0.14"/>
-              <path d="M20 24v-5h8v5M36 24v-5h8v5" stroke-linecap="round"/>
-            </svg>`;
-          case 'magnet':
-            return `<svg class="w-16 h-16 text-cyan-700" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polygon points="32,10 52,22 32,34 12,22" fill="currentColor" fill-opacity="0.16" stroke-linejoin="round"/>
-              <polygon points="32,34 52,22 52,42 32,54" fill="currentColor" fill-opacity="0.08" stroke-linejoin="round"/>
-              <polygon points="32,34 12,22 12,42 32,54" fill="currentColor" fill-opacity="0.22" stroke-linejoin="round"/>
-            </svg>`;
-          case 'car':
-            return `<svg class="w-16 h-16 text-emerald-700" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M10 38h44l-5-12H17l-7 12z" fill="currentColor" fill-opacity="0.14" stroke-linejoin="round"/>
-              <circle cx="19" cy="42" r="5" fill="white"/>
-              <circle cx="45" cy="42" r="5" fill="white"/>
-            </svg>`;
-          case 'bolt':
-            return `<svg class="w-16 h-16 text-yellow-600" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M36 8L16 35h14l-2 21 20-27H34l2-21z" fill="currentColor" fill-opacity="0.22" stroke-linejoin="round"/>
-            </svg>`;
-          case 'dice':
-            return `<svg class="w-16 h-16 text-purple-700" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-              <rect x="14" y="14" width="36" height="36" rx="8" fill="currentColor" fill-opacity="0.14"/>
-              <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
-              <circle cx="40" cy="24" r="2.5" fill="currentColor"/>
-              <circle cx="32" cy="32" r="2.5" fill="currentColor"/>
-              <circle cx="24" cy="40" r="2.5" fill="currentColor"/>
-              <circle cx="40" cy="40" r="2.5" fill="currentColor"/>
-            </svg>`;
-          case 'book':
-            return `<svg class="w-16 h-16 text-indigo-700" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M12 16c6-2 14-1 20 3 6-4 14-5 20-3v32c-6-2-14-1-20 3-6-4-14-5-20-3V16z" fill="currentColor" fill-opacity="0.14" stroke-linejoin="round"/>
-              <path d="M32 19v32" stroke-linecap="round"/>
-            </svg>`;
-          case 'palette':
-            return `<svg class="w-16 h-16 text-pink-700" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M32 12c-12 0-20 8-20 20 0 11 8 20 18 20 3 0 5-2 5-5 0-2-1-4 1-6 2-2 5-1 8-1 7 0 12-5 12-13 0-10-10-15-24-15z" fill="currentColor" fill-opacity="0.14"/>
-              <circle cx="24" cy="26" r="2.5" fill="currentColor"/>
-              <circle cx="34" cy="22" r="2.5" fill="currentColor"/>
-              <circle cx="43" cy="28" r="2.5" fill="currentColor"/>
-            </svg>`;
-          default:
-            return `<svg class="w-16 h-16 text-emerald-800" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
-              <rect x="12" y="24" width="40" height="28" rx="4" fill="currentColor" fill-opacity="0.14"/>
-              <path d="M12 32h40M32 24v28M32 24c-4-8-14-8-14-2s10 2 14 2zm0 0c4-8 14-8 14-2s-10 2-14 2z" stroke-linecap="round"/>
-            </svg>`;
+      function renderFallbackBadge(kind) {
+        const map = {
+          rocket: '🚁',
+          dragon: '🐉',
+          blocks: '🧱',
+          magnet: '🧲',
+          car: '🏎️',
+          bolt: '⚡',
+          dice: '🎲',
+          book: '📚',
+          palette: '🎨',
+          gift: '🎁'
+        };
+        return map[kind] || '🎁';
+      }
+
+      function renderProductVisual(gift) {
+        const safeImg = sanitizeUrl(gift.imageUrl);
+        const fallbackEmoji = renderFallbackBadge(gift.art);
+        const altText = escapeHtml(gift.title);
+        const shelfNote = gift.photoRef ? escapeHtml(gift.photoRef) : 'Aperçu catalogue';
+
+        if (safeImg !== '#') {
+          return `
+            <img
+              src="${escapeHtml(safeImg)}"
+              alt="${altText}"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              class="w-full h-full object-contain p-2 transition-transform duration-200 group-hover:scale-105"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden flex flex-col items-center justify-center text-center px-3" aria-hidden="true">
+              <span class="text-4xl leading-none">${fallbackEmoji}</span>
+              <span class="text-[10px] font-bold text-slate-600 mt-1">${shelfNote}</span>
+            </div>
+          `;
         }
+
+        return `
+          <div class="flex flex-col items-center justify-center text-center px-3" aria-hidden="true">
+            <span class="text-4xl leading-none">${fallbackEmoji}</span>
+            <span class="text-[10px] font-bold text-slate-700/80 mt-1">${shelfNote}</span>
+          </div>
+        `;
       }
 
       const LINKS = {
@@ -620,67 +673,54 @@
       };
 
       const INITIAL_GIFTS = [
+        // Boîtes LEGO photographiées en rayon
         {
-          id: 'lego-city-helico-60503',
-          title: 'LEGO City Hélicoptère Garde-Côtes (60503)',
-          category: 'Construction & LEGO',
-          ageTag: '5-7 ans',
-          profiles: ['marc', 'luc'],
-          art: 'rocket',
-          bgClass: 'from-sky-100 to-cyan-50',
-          tagClass: 'bg-sky-100 text-sky-900',
-          options: [
-            { id: 'opt-alt', label: 'Alternative / dupe briques', slots: 1, officialEur: 14.99, shopeeRm: 46.0 },
-            { id: 'opt-orig', label: 'Coffret LEGO officiel', slots: 2, officialEur: 29.99, shopeeRm: 95.0 }
-          ],
-          links: [
-            { label: 'Original LEGO (Shopee MY)', url: LINKS.lego60494 },
-            { label: 'Alternative briques (Shopee MY)', url: LINKS.lego60469 }
-          ]
-        },
-        {
-          id: 'lego-city-bateau-60504',
-          title: "LEGO City Bateau d'Exploration / Garde-Côtes (60504)",
+          id: 'lego-city-60505-mix-match',
+          title: 'LEGO City Mix & Match Véhicules / Hélicoptère & Camion (60505 — 990 pcs)',
           category: 'Construction & LEGO',
           ageTag: '7+ ans',
-          profiles: ['marc'],
-          art: 'blocks',
-          bgClass: 'from-blue-100 to-sky-50',
-          tagClass: 'bg-blue-100 text-blue-900',
+          profiles: ['marc', 'commun'],
+          art: 'rocket',
+          photoRef: 'Photo 1 • Étiquette RM 299',
+          imageUrl: '',
+          bgClass: 'from-yellow-100 to-sky-50',
+          tagClass: 'bg-yellow-100 text-yellow-900',
           options: [
-            { id: 'opt-alt', label: 'Alternative / dupe grand bateau', slots: 2, officialEur: 28.99, shopeeRm: 89.0 },
-            { id: 'opt-orig', label: 'Grand set LEGO officiel', slots: 3, officialEur: 59.99, shopeeRm: 185.0 }
+            { id: 'opt-alt', label: 'Alternative / dupe briques véhicules', slots: 2, officialEur: 29.99, shopeeRm: 95.0 },
+            { id: 'opt-orig', label: 'Coffret LEGO City 60505 officiel (rayon)', slots: 3, officialEur: 63.62, shopeeRm: 299.0 }
           ],
           links: [
-            { label: 'Original LEGO (Shopee MY)', url: LINKS.lego60469 },
-            { label: 'Alternative briques (Shopee MY)', url: LINKS.lego60494 }
+            { label: 'Boutique LEGO (Shopee MY)', url: LINKS.lego60494 }
           ]
         },
         {
-          id: 'lego-city-gare-60469',
-          title: 'LEGO City La Gare Centrale (60469 - Grand Set)',
+          id: 'lego-city-60497-car-wash',
+          title: 'LEGO City Station de Lavage Auto (60497)',
           category: 'Construction & LEGO',
           ageTag: '5-8 ans',
-          profiles: ['commun', 'marc'],
-          art: 'blocks',
-          bgClass: 'from-amber-100 to-yellow-50',
-          tagClass: 'bg-amber-100 text-amber-900',
+          profiles: ['commun', 'marc', 'luc'],
+          art: 'car',
+          photoRef: 'Photo 1 • Étiquette RM 239',
+          imageUrl: '',
+          bgClass: 'from-sky-100 to-emerald-50',
+          tagClass: 'bg-sky-100 text-sky-900',
           options: [
-            { id: 'opt-alt', label: 'Alternative / dupe gare & rails', slots: 2, officialEur: 38.99, shopeeRm: 118.0 },
-            { id: 'opt-orig', label: 'Grand set LEGO 60469 officiel', slots: 3, officialEur: 89.99, shopeeRm: 275.0 }
+            { id: 'opt-alt', label: 'Alternative / dupe station véhicules', slots: 1, officialEur: 21.99, shopeeRm: 68.0 },
+            { id: 'opt-orig', label: 'Coffret LEGO City 60497 officiel (rayon)', slots: 2, officialEur: 50.85, shopeeRm: 239.0 }
           ],
           links: [
-            { label: 'LEGO 60469 (Shopee MY)', url: LINKS.lego60469 },
-            { label: 'Alternative briques (Shopee MY)', url: LINKS.lego60494 }
+            { label: 'Boutique LEGO (Shopee MY)', url: LINKS.lego60469 }
           ]
         },
         {
           id: 'lego-city-chantier-60494',
-          title: 'LEGO City Le Grand Chantier Urbain (60494 - Grand Set)',
+          title: 'LEGO City Engins de Chantier / Benne & Chargeuse (60494)',
           category: 'Construction & LEGO',
           ageTag: '5-8 ans',
           profiles: ['commun', 'marc', 'luc'],
           art: 'blocks',
+          photoRef: 'Photo 2 • Rayon LEGO City',
+          imageUrl: '',
           bgClass: 'from-orange-100 to-amber-50',
           tagClass: 'bg-orange-100 text-orange-900',
           options: [
@@ -693,12 +733,33 @@
           ]
         },
         {
-          id: 'lego-creator-chateau-31168',
-          title: 'LEGO Creator 3-en-1 Le Château Médiéval (31168 - Grand Set)',
+          id: 'lego-city-train-photo2',
+          title: 'LEGO City Train / Locomotive (7+ — Rayon Photo 2)',
           category: 'Construction & LEGO',
-          ageTag: '5-8 ans',
+          ageTag: '7+ ans',
+          profiles: ['marc', 'commun'],
+          art: 'blocks',
+          photoRef: 'Photo 2 • Rayon LEGO City',
+          imageUrl: '',
+          bgClass: 'from-amber-100 to-sky-50',
+          tagClass: 'bg-amber-100 text-amber-900',
+          options: [
+            { id: 'opt-alt', label: 'Alternative / dupe train & rails', slots: 2, officialEur: 34.99, shopeeRm: 109.0 },
+            { id: 'opt-orig', label: 'Coffret LEGO City train officiel', slots: 3, officialEur: 69.99, shopeeRm: 249.0 }
+          ],
+          links: [
+            { label: 'LEGO City (Shopee MY)', url: LINKS.lego60469 }
+          ]
+        },
+        {
+          id: 'lego-creator-chateau-31168',
+          title: 'LEGO Creator 3-en-1 Château Médiéval (31168 — 1371 pcs)',
+          category: 'Construction & LEGO',
+          ageTag: '7+ ans',
           profiles: ['commun', 'marc'],
           art: 'blocks',
+          photoRef: 'Photo 3 • Creator 3-en-1 (9+)',
+          imageUrl: '',
           bgClass: 'from-indigo-100 to-slate-50',
           tagClass: 'bg-indigo-100 text-indigo-900',
           options: [
@@ -712,11 +773,13 @@
         },
         {
           id: 'lego-creator-pirate-31387',
-          title: 'LEGO Creator 3-en-1 Le Grand Bateau Pirate (31387 - Grand Set)',
+          title: 'LEGO Creator 3-en-1 Bateau Pirate (31387 — 1014 pcs)',
           category: 'Construction & LEGO',
-          ageTag: '5-8 ans',
+          ageTag: '7+ ans',
           profiles: ['commun', 'marc'],
           art: 'gift',
+          photoRef: 'Photo 3 • Creator 3-en-1 (9+)',
+          imageUrl: '',
           bgClass: 'from-teal-100 to-sky-50',
           tagClass: 'bg-teal-100 text-teal-900',
           options: [
@@ -729,21 +792,155 @@
           ]
         },
         {
-          id: 'lego-bluey-maison-11217',
-          title: 'LEGO Famille Bluey & Maison de Vacances (11217)',
+          id: 'lego-creator-animaux-photo3',
+          title: 'LEGO Creator 3-en-1 Animaux / Loup, Dauphins, Chien ou Chat (Photo 3)',
+          category: 'Construction & LEGO',
+          ageTag: '5-8 ans',
+          profiles: ['marc', 'luc', 'commun'],
+          art: 'dragon',
+          photoRef: 'Photo 3 • Creator 3-en-1 (7+/8+/9+)',
+          imageUrl: '',
+          bgClass: 'from-amber-100 to-emerald-50',
+          tagClass: 'bg-amber-100 text-amber-900',
+          options: [
+            { id: 'opt-alt', label: 'Alternative / dupe animal briques', slots: 1, officialEur: 14.99, shopeeRm: 48.0 },
+            { id: 'opt-orig', label: 'Set LEGO Creator 3-en-1 animaux', slots: 2, officialEur: 29.99, shopeeRm: 114.0 }
+          ],
+          links: [
+            { label: 'Boutique LEGO (Shopee MY)', url: LINKS.lego60494 }
+          ]
+        },
+        {
+          id: 'lego-bluey-11217-famille',
+          title: 'LEGO Bluey Famille Bluey (11217 — 466 pcs)',
           category: 'Construction & LEGO',
           ageTag: '4-5 ans',
           profiles: ['luc'],
           art: 'blocks',
+          photoRef: 'Photo 4 • LEGO Bluey (5+)',
+          imageUrl: '',
           bgClass: 'from-cyan-100 to-sky-50',
           tagClass: 'bg-cyan-100 text-cyan-900',
           options: [
-            { id: 'opt-alt', label: 'Alternative / dupe maison briques', slots: 1, officialEur: 16.99, shopeeRm: 52.0 },
-            { id: 'opt-orig', label: 'Coffret LEGO 11217 officiel', slots: 2, officialEur: 34.99, shopeeRm: 112.0 }
+            { id: 'opt-alt', label: 'Alternative / dupe figurines & briques', slots: 1, officialEur: 16.99, shopeeRm: 52.0 },
+            { id: 'opt-orig', label: 'Coffret LEGO Bluey 11217 officiel', slots: 2, officialEur: 34.99, shopeeRm: 112.0 }
           ],
           links: [
-            { label: 'Boutique LEGO (Shopee MY)', url: LINKS.lego60469 },
-            { label: 'Alternative briques (Shopee MY)', url: LINKS.lego60494 }
+            { label: 'Boutique LEGO (Shopee MY)', url: LINKS.lego60469 }
+          ]
+        },
+        {
+          id: 'lego-bluey-11203-maison',
+          title: 'LEGO Bluey Maison Familiale (11203 — 382 pcs) & Sets Bluey (Photo 4)',
+          category: 'Construction & LEGO',
+          ageTag: '4-5 ans',
+          profiles: ['luc', 'commun'],
+          art: 'blocks',
+          photoRef: 'Photo 4 • LEGO Bluey (4+)',
+          imageUrl: '',
+          bgClass: 'from-sky-100 to-amber-50',
+          tagClass: 'bg-sky-100 text-sky-900',
+          options: [
+            { id: 'opt-petit', label: 'Set Bluey compact (ex. RM 64–109 en rayon)', slots: 1, officialEur: 19.99, shopeeRm: 89.0 },
+            { id: 'opt-maison', label: 'Coffret LEGO Bluey Maison 11203', slots: 2, officialEur: 49.99, shopeeRm: 229.0 }
+          ],
+          links: [
+            { label: 'Boutique LEGO (Shopee MY)', url: LINKS.lego60494 }
+          ]
+        },
+        {
+          id: 'lego-city-helico-bateau-photo5',
+          title: 'LEGO City Hélicoptère & Bateau Garde-Côtes (7+ — Rayon Photo 5)',
+          category: 'Construction & LEGO',
+          ageTag: '5-8 ans',
+          profiles: ['marc', 'luc', 'commun'],
+          art: 'rocket',
+          photoRef: 'Photo 5 • Vitrine LEGO City',
+          imageUrl: '',
+          bgClass: 'from-sky-100 to-cyan-50',
+          tagClass: 'bg-sky-100 text-sky-900',
+          options: [
+            { id: 'opt-alt', label: 'Alternative / dupe briques sauvetage', slots: 1, officialEur: 14.99, shopeeRm: 46.0 },
+            { id: 'opt-orig', label: 'Coffret LEGO City hélico / bateau (7+)', slots: 2, officialEur: 39.99, shopeeRm: 159.0 }
+          ],
+          links: [
+            { label: 'LEGO 60494 (Shopee MY)', url: LINKS.lego60494 }
+          ]
+        },
+        {
+          id: 'lego-star-wars-75456-40806-photo7',
+          title: 'LEGO Star Wars Calendrier de l’Avent 2026 (75456) / Gingerbread AT-AT (40806)',
+          category: 'Construction & LEGO',
+          ageTag: '7+ ans',
+          profiles: ['marc', 'commun'],
+          art: 'rocket',
+          photoRef: 'Photo 7 • Star Wars (6+ / 10+)',
+          imageUrl: '',
+          bgClass: 'from-slate-200 to-red-50',
+          tagClass: 'bg-slate-200 text-slate-900',
+          options: [
+            { id: 'opt-75456', label: 'LEGO Star Wars 75456 (6+, 293 pcs)', slots: 2, officialEur: 34.99, shopeeRm: 149.0 },
+            { id: 'opt-40806', label: 'LEGO Star Wars Gingerbread AT-AT 40806 (10+, 697 pcs)', slots: 2, officialEur: 54.99, shopeeRm: 239.0 }
+          ],
+          links: [
+            { label: 'Star Wars (Shopee MY)', url: LINKS.starWarsFigures }
+          ]
+        },
+        {
+          id: 'lego-ninjago-71854-cole-mech',
+          title: 'LEGO Ninjago Robot Mission de Cole (71854 — 364 pcs)',
+          category: 'Construction & LEGO',
+          ageTag: '7+ ans',
+          profiles: ['marc'],
+          art: 'dragon',
+          photoRef: 'Photo 8 • Ninjago Dragons Rising (7+)',
+          imageUrl: '',
+          bgClass: 'from-emerald-100 to-amber-50',
+          tagClass: 'bg-emerald-100 text-emerald-900',
+          options: [
+            { id: 'opt-alt', label: 'Alternative / dupe robot ninja', slots: 1, officialEur: 14.99, shopeeRm: 48.0 },
+            { id: 'opt-orig', label: 'Set LEGO Ninjago 71854 officiel', slots: 2, officialEur: 34.99, shopeeRm: 139.0 }
+          ],
+          links: [
+            { label: 'Boutique LEGO (Shopee MY)', url: LINKS.lego60469 }
+          ]
+        },
+        {
+          id: 'lego-ninjago-71870-titan-mechs',
+          title: 'LEGO Ninjago Legends Les Deux Robots Titans (71870 — 1707 pcs)',
+          category: 'Construction & LEGO',
+          ageTag: '7+ ans',
+          profiles: ['marc', 'commun'],
+          art: 'dragon',
+          photoRef: 'Photo 9 • Ninjago Legends (12+)',
+          imageUrl: '',
+          bgClass: 'from-red-100 to-amber-50',
+          tagClass: 'bg-red-100 text-red-900',
+          options: [
+            { id: 'opt-alt', label: 'Alternative / dupe grand robot ninja', slots: 2, officialEur: 39.99, shopeeRm: 129.0 },
+            { id: 'opt-orig', label: 'Grand set LEGO Ninjago 71870 officiel', slots: 3, officialEur: 99.99, shopeeRm: 399.0 }
+          ],
+          links: [
+            { label: 'Boutique LEGO (Shopee MY)', url: LINKS.lego60494 }
+          ]
+        },
+        {
+          id: 'lego-ninjago-71866-legacy',
+          title: 'LEGO Ninjago Legacy Temple / Dojo (71866 — Photo 10)',
+          category: 'Construction & LEGO',
+          ageTag: '5-8 ans',
+          profiles: ['marc', 'luc', 'commun'],
+          art: 'blocks',
+          photoRef: 'Photo 10 • Ninjago Legacy',
+          imageUrl: '',
+          bgClass: 'from-rose-100 to-amber-50',
+          tagClass: 'bg-rose-100 text-rose-900',
+          options: [
+            { id: 'opt-alt', label: 'Alternative / dupe temple & figurines', slots: 2, officialEur: 29.99, shopeeRm: 95.0 },
+            { id: 'opt-orig', label: 'Set LEGO Ninjago Legacy 71866 officiel', slots: 2, officialEur: 59.99, shopeeRm: 239.0 }
+          ],
+          links: [
+            { label: 'Boutique LEGO (Shopee MY)', url: LINKS.lego60469 }
           ]
         },
         {
@@ -753,6 +950,8 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'luc', 'marc'],
           art: 'magnet',
+          photoRef: 'Suggestion catalogue',
+          imageUrl: '',
           bgClass: 'from-fuchsia-100 to-cyan-50',
           tagClass: 'bg-fuchsia-100 text-fuchsia-900',
           options: [
@@ -764,6 +963,8 @@
             { label: 'Alternative briques (Shopee MY)', url: LINKS.lego60469 }
           ]
         },
+
+        // Autres suggestions non-LEGO conservées du catalogue
         {
           id: 'fig-marvel-legends-articulees',
           title: 'Figurines Articulées Marvel Hasbro Legends (15 cm)',
@@ -771,6 +972,7 @@
           ageTag: '7+ ans',
           profiles: ['marc'],
           art: 'bolt',
+          imageUrl: '',
           bgClass: 'from-red-100 to-rose-50',
           tagClass: 'bg-red-100 text-red-900',
           options: [
@@ -789,6 +991,7 @@
           ageTag: '7+ ans',
           profiles: ['marc'],
           art: 'rocket',
+          imageUrl: '',
           bgClass: 'from-slate-200 to-indigo-50',
           tagClass: 'bg-slate-200 text-slate-900',
           options: [
@@ -807,6 +1010,7 @@
           ageTag: '5-7 ans',
           profiles: ['marc', 'luc'],
           art: 'gift',
+          imageUrl: '',
           bgClass: 'from-purple-100 to-amber-50',
           tagClass: 'bg-purple-100 text-purple-900',
           options: [
@@ -825,6 +1029,7 @@
           ageTag: '5-7 ans',
           profiles: ['marc', 'luc'],
           art: 'bolt',
+          imageUrl: '',
           bgClass: 'from-yellow-100 to-red-50',
           tagClass: 'bg-yellow-100 text-yellow-900',
           options: [
@@ -843,6 +1048,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'luc', 'marc'],
           art: 'gift',
+          imageUrl: '',
           bgClass: 'from-sky-100 to-emerald-50',
           tagClass: 'bg-sky-100 text-sky-900',
           options: [
@@ -861,6 +1067,7 @@
           ageTag: '4-5 ans',
           profiles: ['luc'],
           art: 'dice',
+          imageUrl: '',
           bgClass: 'from-emerald-100 to-amber-50',
           tagClass: 'bg-emerald-100 text-emerald-900',
           options: [
@@ -878,6 +1085,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'marc'],
           art: 'dice',
+          imageUrl: '',
           bgClass: 'from-purple-100 to-indigo-50',
           tagClass: 'bg-purple-100 text-purple-900',
           options: [
@@ -895,6 +1103,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'marc', 'luc'],
           art: 'bolt',
+          imageUrl: '',
           bgClass: 'from-yellow-100 to-rose-50',
           tagClass: 'bg-yellow-100 text-yellow-900',
           options: [
@@ -912,6 +1121,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'luc', 'marc'],
           art: 'dice',
+          imageUrl: '',
           bgClass: 'from-sky-100 to-purple-50',
           tagClass: 'bg-sky-100 text-sky-900',
           options: [
@@ -929,6 +1139,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'marc', 'luc'],
           art: 'car',
+          imageUrl: '',
           bgClass: 'from-red-100 to-amber-50',
           tagClass: 'bg-red-100 text-red-900',
           options: [
@@ -949,6 +1160,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'luc', 'marc'],
           art: 'car',
+          imageUrl: '',
           bgClass: 'from-orange-100 to-sky-50',
           tagClass: 'bg-orange-100 text-orange-900',
           options: [
@@ -968,6 +1180,7 @@
           ageTag: '4-5 ans',
           profiles: ['luc'],
           art: 'car',
+          imageUrl: '',
           bgClass: 'from-amber-100 to-yellow-50',
           tagClass: 'bg-amber-100 text-amber-900',
           options: [
@@ -987,6 +1200,7 @@
           ageTag: '7+ ans',
           profiles: ['marc'],
           art: 'book',
+          imageUrl: '',
           bgClass: 'from-rose-100 to-amber-50',
           tagClass: 'bg-rose-100 text-rose-900',
           options: [
@@ -1005,6 +1219,7 @@
           ageTag: '7+ ans',
           profiles: ['marc'],
           art: 'dragon',
+          imageUrl: '',
           bgClass: 'from-indigo-100 to-purple-50',
           tagClass: 'bg-indigo-100 text-indigo-900',
           options: [
@@ -1023,6 +1238,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'marc'],
           art: 'book',
+          imageUrl: '',
           bgClass: 'from-amber-100 to-red-50',
           tagClass: 'bg-amber-100 text-amber-900',
           options: [
@@ -1041,6 +1257,7 @@
           ageTag: '4-5 ans',
           profiles: ['luc'],
           art: 'book',
+          imageUrl: '',
           bgClass: 'from-sky-100 to-emerald-50',
           tagClass: 'bg-sky-100 text-sky-900',
           options: [
@@ -1058,6 +1275,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'marc', 'luc'],
           art: 'book',
+          imageUrl: '',
           bgClass: 'from-emerald-100 to-amber-50',
           tagClass: 'bg-emerald-100 text-emerald-900',
           options: [
@@ -1076,6 +1294,7 @@
           ageTag: '4-5 ans',
           profiles: ['luc'],
           art: 'book',
+          imageUrl: '',
           bgClass: 'from-blue-100 to-sky-50',
           tagClass: 'bg-blue-100 text-blue-900',
           options: [
@@ -1094,6 +1313,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'marc', 'luc'],
           art: 'book',
+          imageUrl: '',
           bgClass: 'from-cyan-100 to-indigo-50',
           tagClass: 'bg-cyan-100 text-cyan-900',
           options: [
@@ -1112,6 +1332,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'luc', 'marc'],
           art: 'palette',
+          imageUrl: '',
           bgClass: 'from-pink-100 to-amber-50',
           tagClass: 'bg-pink-100 text-pink-900',
           options: [
@@ -1124,10 +1345,23 @@
         }
       ];
 
+      // Sélection par défaut de 9 cadeaux équilibrés (Marc, Luc & Commun)
+      const DEFAULT_VISIBLE_IDS = [
+        'lego-city-60505-mix-match',
+        'lego-creator-chateau-31168',
+        'lego-ninjago-71854-cole-mech',
+        'lego-bluey-11217-famille',
+        'lego-bluey-11203-maison',
+        'jeu-mon-premier-carcassonne',
+        'circuit-electrique-carrera',
+        'jeu-dobble-pokemon',
+        'bd-mortelle-adele-marc'
+      ];
+
       const GUIDE_STEPS = [
         {
           title: '1. Choisis ton profil (Marc, Luc ou Pour nous deux)',
-          body: 'Clique sur Marc (7 ans), Luc (5 ans) ou Pour nous deux. Chaque option affiche désormais directement son estimation de prix en € et en RM.'
+          body: 'Clique sur Marc (7 ans), Luc (5 ans) ou Pour nous deux. Chaque option affiche directement son estimation de prix en € et en RM.'
         },
         {
           title: '2. Regarde le prix estimé et le nombre de cases de chaque option',
@@ -1138,8 +1372,8 @@
           body: 'Marc et Luc ont chacun 4 cases maximum. Un cadeau « Pour nous deux » remplit des cases chez Marc ET chez Luc.'
         },
         {
-          title: '4. Compteur en haut, « + Autre idée » & Espace Parents',
-          body: 'Le compteur en haut suit l’estimatif du budget en direct (€ ou RM). « + Autre idée » ajoute un cadeau perso, et « Parents » ouvre directement l’espace parents.'
+          title: '4. Présélection Parents & « + Autre idée »',
+          body: 'Dans l’Espace Parents, vous pouvez cocher les 8 à 10 cadeaux à afficher dans la navigation des enfants pour éviter de les noyer sous toute la liste.'
         }
       ];
 
@@ -1150,8 +1384,10 @@
         showOnlySelected: false,
         priceMode: 'official',
         topCurrency: 'eur',
+        parentVisFilter: 'all',
         guideStep: 0,
         gifts: INITIAL_GIFTS.map(g => ({ ...g, options: g.options.map(o => ({ ...o })) })),
+        visibleGiftIds: [...DEFAULT_VISIBLE_IDS],
         selectedOption: {},
         selections: {
           marc: [],
@@ -1185,6 +1421,20 @@
         });
       }
 
+      function isGiftVisibleToChildren(giftId) {
+        return state.visibleGiftIds.includes(giftId);
+      }
+
+      function pruneHiddenSelections() {
+        const visibleSet = new Set(state.visibleGiftIds);
+        ['marc', 'luc', 'commun'].forEach(p => {
+          state.selections[p] = state.selections[p].filter(id => visibleSet.has(id));
+          if (state.topPick[p] && !visibleSet.has(state.topPick[p])) {
+            state.topPick[p] = state.selections[p].length > 0 ? state.selections[p][0] : null;
+          }
+        });
+      }
+
       function getActiveOption(gift) {
         if (!gift || !Array.isArray(gift.options) || gift.options.length === 0) {
           return { id: 'default', label: 'Option standard', slots: 1, officialEur: 20, shopeeRm: 70 };
@@ -1213,6 +1463,7 @@
         try {
           const payload = {
             gifts: state.gifts,
+            visibleGiftIds: state.visibleGiftIds,
             selectedOption: state.selectedOption,
             selections: state.selections,
             topPick: state.topPick,
@@ -1239,16 +1490,25 @@
               if (item.isCustom) {
                 mergedMap.set(item.id, item);
               } else if (validIds.has(item.id)) {
-                mergedMap.set(item.id, { ...mergedMap.get(item.id) });
+                const base = mergedMap.get(item.id);
+                mergedMap.set(item.id, {
+                  ...base,
+                  imageUrl: item.imageUrl || base.imageUrl || ''
+                });
               }
             });
             state.gifts = Array.from(mergedMap.values());
+          }
+          const knownIds = new Set(state.gifts.map(g => g.id));
+          if (Array.isArray(data.visibleGiftIds)) {
+            state.visibleGiftIds = data.visibleGiftIds.filter(id => knownIds.has(id));
+          } else {
+            state.visibleGiftIds = DEFAULT_VISIBLE_IDS.filter(id => knownIds.has(id));
           }
           if (data.selectedOption && typeof data.selectedOption === 'object') {
             state.selectedOption = { ...data.selectedOption };
           }
           if (data.selections && typeof data.selections === 'object') {
-            const knownIds = new Set(state.gifts.map(g => g.id));
             state.selections = {
               marc: Array.isArray(data.selections.marc) ? data.selections.marc.filter(id => knownIds.has(id)) : [],
               luc: Array.isArray(data.selections.luc) ? data.selections.luc.filter(id => knownIds.has(id)) : [],
@@ -1270,6 +1530,7 @@
           }
         } catch (_) {}
         ensureDefaultOptions();
+        pruneHiddenSelections();
       }
 
       const els = {
@@ -1325,6 +1586,7 @@
         ideaTarget: document.getElementById('idea-target'),
         ideaCategory: document.getElementById('idea-category'),
         ideaBudget: document.getElementById('idea-budget'),
+        ideaImage: document.getElementById('idea-image'),
         modeOfficial: document.getElementById('mode-official'),
         modeShopee: document.getElementById('mode-shopee'),
         budgetMarcMain: document.getElementById('budget-marc-main'),
@@ -1334,6 +1596,13 @@
         budgetTotalMain: document.getElementById('budget-total-main'),
         budgetTotalSub: document.getElementById('budget-total-sub'),
         parentsListsContainer: document.getElementById('parents-lists-container'),
+        visibleCountBadge: document.getElementById('visible-count-badge'),
+        btnVisAll: document.getElementById('btn-vis-all'),
+        btnVisNone: document.getElementById('btn-vis-none'),
+        btnVis8: document.getElementById('btn-vis-8'),
+        btnVis10: document.getElementById('btn-vis-10'),
+        parentVisFilter: document.getElementById('parent-vis-filter'),
+        parentsVisibilityList: document.getElementById('parents-visibility-list'),
         whatsappExportText: document.getElementById('whatsapp-export-text'),
         btnCopyWhatsapp: document.getElementById('btn-copy-whatsapp'),
         copyWhatsappLabel: document.getElementById('copy-whatsapp-label')
@@ -1536,6 +1805,45 @@
         renderAll();
       }
 
+      function toggleGiftVisibility(giftId, isVisible) {
+        const idx = state.visibleGiftIds.indexOf(giftId);
+        if (isVisible && idx === -1) {
+          state.visibleGiftIds.push(giftId);
+        } else if (!isVisible && idx !== -1) {
+          state.visibleGiftIds.splice(idx, 1);
+          pruneHiddenSelections();
+        }
+        saveToStorage();
+        renderAll();
+      }
+
+      function applyBalancedPreset(targetCount) {
+        const buckets = {
+          marc: state.gifts.filter(g => g.profiles && g.profiles[0] === 'marc').map(g => g.id),
+          luc: state.gifts.filter(g => g.profiles && g.profiles[0] === 'luc').map(g => g.id),
+          commun: state.gifts.filter(g => g.profiles && g.profiles[0] === 'commun').map(g => g.id)
+        };
+        const perBucket = Math.floor(targetCount / 3);
+        const remainder = targetCount % 3;
+        const chosen = new Set();
+
+        ['marc', 'luc', 'commun'].forEach((key, index) => {
+          const quota = perBucket + (index < remainder ? 1 : 0);
+          buckets[key].slice(0, quota).forEach(id => chosen.add(id));
+        });
+
+        for (const g of state.gifts) {
+          if (chosen.size >= targetCount) break;
+          chosen.add(g.id);
+        }
+
+        state.visibleGiftIds = Array.from(chosen);
+        pruneHiddenSelections();
+        saveToStorage();
+        renderAll();
+        showToast(`${state.visibleGiftIds.length} cadeaux affichés dans la navigation des enfants.`, 'success');
+      }
+
       function isGiftSuitableForProfile(gift, profileId) {
         if (Array.isArray(gift.profiles) && gift.profiles.length > 0) {
           return gift.profiles.includes(profileId);
@@ -1543,6 +1851,12 @@
         if (profileId === 'marc') return gift.ageTag !== '4-5 ans';
         if (profileId === 'luc') return gift.ageTag !== '7+ ans';
         return true;
+      }
+
+      function getChildVisibleGiftsForProfile(profileId) {
+        return state.gifts.filter(
+          g => isGiftVisibleToChildren(g.id) && isGiftSuitableForProfile(g, profileId)
+        );
       }
 
       function renderGaugeBoxes(container, persoSlots, communSlots, activeColorClass) {
@@ -1697,7 +2011,7 @@
 
       function renderCategoryTabs() {
         const p = state.activeProfile;
-        const suitableGifts = state.gifts.filter(g => isGiftSuitableForProfile(g, p));
+        const suitableGifts = getChildVisibleGiftsForProfile(p);
 
         els.categoryTabs.innerHTML = '';
         CATEGORIES.forEach(cat => {
@@ -1705,6 +2019,9 @@
             cat.id === 'Tous'
               ? suitableGifts.length
               : suitableGifts.filter(g => g.category === cat.id).length;
+
+          // Masque les onglets vides (sauf "Tous") pour garder une navigation légère côté enfants
+          if (cat.id !== 'Tous' && count === 0) return;
 
           const isActive = !state.showOnlySelected && state.activeCategory === cat.id;
           const btn = document.createElement('button');
@@ -1733,11 +2050,16 @@
         const selectedList = state.selections[p];
         const starId = state.topPick[p];
 
-        let list = state.gifts.filter(g => isGiftSuitableForProfile(g, p));
+        let list = getChildVisibleGiftsForProfile(p);
         if (state.showOnlySelected) {
           list = list.filter(g => selectedList.includes(g.id));
         } else if (state.activeCategory !== 'Tous') {
-          list = list.filter(g => g.category === state.activeCategory);
+          const catFiltered = list.filter(g => g.category === state.activeCategory);
+          if (catFiltered.length === 0) {
+            state.activeCategory = 'Tous';
+          } else {
+            list = catFiltered;
+          }
         }
 
         els.productsGrid.innerHTML = '';
@@ -1809,7 +2131,7 @@
             : '';
 
           const card = document.createElement('article');
-          card.className = `rounded-3xl bg-white border-2 transition-all flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-md ${
+          card.className = `group rounded-3xl bg-white border-2 transition-all flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-md ${
             isStar
               ? 'border-amber-400 ring-2 ring-amber-400/20'
               : isLiked
@@ -1819,8 +2141,8 @@
 
           card.innerHTML = `
             <div>
-              <div class="relative h-32 bg-gradient-to-br ${gift.bgClass} flex items-center justify-center border-b border-slate-100">
-                ${renderArtworkSvg(gift.art)}
+              <div class="relative h-36 bg-gradient-to-br ${gift.bgClass} flex items-center justify-center border-b border-slate-100 overflow-hidden">
+                ${renderProductVisual(gift)}
                 <span class="absolute top-3 right-3 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-white/95 text-slate-800 border border-slate-200/80 shadow-2xs">
                   ${escapeHtml(gift.ageTag)}
                 </span>
@@ -1851,7 +2173,6 @@
                   ${escapeHtml(gift.title)}
                 </h3>
 
-                <!-- Impact visuel immédiat avant sélection -->
                 <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-100/90 border border-slate-200/80">
                   <span class="text-[11px] font-bold text-slate-700">Prend sur la jauge :</span>
                   <span class="inline-flex items-center gap-1.5 text-xs font-black text-sapin-900">
@@ -1860,7 +2181,6 @@
                   </span>
                 </div>
 
-                <!-- Cases à cocher / options d'hypothèse de commande avec estimation € et RM -->
                 <div class="space-y-1.5" role="radiogroup" aria-label="Options pour ${escapeHtml(gift.title)}">
                   ${optionsHtml}
                 </div>
@@ -1929,6 +2249,80 @@
         }
         const rm = (eurAmount * RM_PER_EUR).toFixed(0);
         return `${rm} RM (~${eurAmount.toFixed(2).replace('.', ',')} €)`;
+      }
+
+      function renderParentsVisibilityControl() {
+        const total = state.gifts.length;
+        const visibleCount = state.visibleGiftIds.length;
+        els.visibleCountBadge.textContent = `${visibleCount} / ${total} affichés aux enfants`;
+
+        const filter = state.parentVisFilter || 'all';
+        const filteredGifts = state.gifts.filter(g => {
+          const vis = isGiftVisibleToChildren(g.id);
+          if (filter === 'visible') return vis;
+          if (filter === 'hidden') return !vis;
+          if (filter === 'marc') return isGiftSuitableForProfile(g, 'marc');
+          if (filter === 'luc') return isGiftSuitableForProfile(g, 'luc');
+          if (filter === 'commun') return isGiftSuitableForProfile(g, 'commun');
+          return true;
+        });
+
+        const profileBadgeMap = {
+          marc: '<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 font-bold text-[10px]">Marc</span>',
+          luc: '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[10px]">Luc</span>',
+          commun: '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-[10px]">Commun</span>'
+        };
+
+        els.parentsVisibilityList.innerHTML = '';
+        filteredGifts.forEach(g => {
+          const checked = isGiftVisibleToChildren(g.id);
+          const opt = getActiveOption(g);
+          const profilesBadges = (g.profiles || [])
+            .map(pr => profileBadgeMap[pr] || '')
+            .join(' ');
+
+          const row = document.createElement('label');
+          row.className = `flex items-start gap-3 p-3 rounded-xl border transition cursor-pointer ${
+            checked
+              ? 'bg-white border-emerald-400 shadow-2xs'
+              : 'bg-slate-100/70 border-slate-200/80 opacity-75 hover:opacity-100'
+          }`;
+
+          row.innerHTML = `
+            <input
+              type="checkbox"
+              data-gift-vis="${escapeHtml(g.id)}"
+              ${checked ? 'checked' : ''}
+              class="mt-1 w-4 h-4 accent-emerald-700 cursor-pointer shrink-0"
+            />
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-xs font-extrabold text-slate-900 leading-snug">
+                  ${escapeHtml(g.title)}
+                </span>
+                <span class="text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 ${
+                  checked ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-200 text-slate-600'
+                }">
+                  ${checked ? 'Affiché' : 'Masqué'}
+                </span>
+              </div>
+              <div class="flex items-center flex-wrap gap-1.5 text-[11px] text-slate-600">
+                ${profilesBadges}
+                <span>•</span>
+                <span>${escapeHtml(formatItemPrice(g))}</span>
+                <span>•</span>
+                <span>${opt.slots} case${opt.slots > 1 ? 's' : ''}</span>
+              </div>
+            </div>
+          `;
+
+          const cb = row.querySelector('input[type="checkbox"]');
+          cb.addEventListener('change', e => {
+            toggleGiftVisibility(g.id, e.target.checked);
+          });
+
+          els.parentsVisibilityList.appendChild(row);
+        });
       }
 
       function renderParentsView() {
@@ -2019,6 +2413,8 @@
           buildColumn('Luc (5 ans)', lucGifts, state.topPick.luc, 'text-amber-900') +
           buildColumn('Pour nous deux', communGifts, state.topPick.commun, 'text-emerald-900');
 
+        renderParentsVisibilityControl();
+
         const modeLabel =
           state.priceMode === 'official'
             ? 'Prix Officiels (€)'
@@ -2102,6 +2498,7 @@
         state.activeCategory = 'Tous';
         state.showOnlySelected = false;
         state.gifts = INITIAL_GIFTS.map(g => ({ ...g, options: g.options.map(o => ({ ...o })) }));
+        state.visibleGiftIds = [...DEFAULT_VISIBLE_IDS];
         state.selectedOption = {};
         ensureDefaultOptions();
         state.selections = { marc: [], luc: [], commun: [] };
@@ -2168,6 +2565,29 @@
         state.priceMode = 'shopee';
         saveToStorage();
         renderParentsView();
+      });
+
+      els.btnVisAll.addEventListener('click', () => {
+        state.visibleGiftIds = state.gifts.map(g => g.id);
+        saveToStorage();
+        renderAll();
+        showToast('Tous les cadeaux du catalogue sont maintenant visibles aux enfants.', 'info');
+      });
+
+      els.btnVisNone.addEventListener('click', () => {
+        state.visibleGiftIds = [];
+        pruneHiddenSelections();
+        saveToStorage();
+        renderAll();
+        showToast('Tous les cadeaux ont été masqués aux enfants.', 'info');
+      });
+
+      els.btnVis8.addEventListener('click', () => applyBalancedPreset(8));
+      els.btnVis10.addEventListener('click', () => applyBalancedPreset(10));
+
+      els.parentVisFilter.addEventListener('change', e => {
+        state.parentVisFilter = e.target.value;
+        renderParentsVisibilityControl();
       });
 
       els.btnCopyWhatsapp.addEventListener('click', () => {
@@ -2240,6 +2660,8 @@
         const officialEur = Number.isFinite(rawEur) && rawEur >= 0 ? rawEur : 20.0;
         const shopeeRm = Number((officialEur * RM_PER_EUR * 0.72).toFixed(0));
         const slots = officialEur >= 60 ? 3 : officialEur >= 28 ? 2 : 1;
+        const rawImg = (els.ideaImage && els.ideaImage.value ? els.ideaImage.value : '').trim();
+        const imageUrl = sanitizeUrl(rawImg) !== '#' ? sanitizeUrl(rawImg) : '';
 
         const id = `custom-${Date.now()}`;
         const optId = `opt-${Date.now()}`;
@@ -2253,6 +2675,8 @@
           ageTag,
           profiles,
           art: 'gift',
+          photoRef: 'Idée ajoutée',
+          imageUrl,
           bgClass: 'from-emerald-100 to-amber-50',
           tagClass: 'bg-emerald-100 text-emerald-900',
           options: [
@@ -2262,6 +2686,7 @@
           isCustom: true
         });
         state.selectedOption[id] = optId;
+        state.visibleGiftIds.unshift(id);
 
         setView('child');
         state.activeProfile = target;
