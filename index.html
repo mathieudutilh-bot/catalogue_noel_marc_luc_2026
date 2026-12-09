@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b2219" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>Le Catalogue de Noël — Marc &amp; Luc (2026)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,10 +50,11 @@
     }
   </style>
 </head>
-<body class="bg-noel-cream text-slate-900 min-h-screen antialiased selection:bg-noel-red/15 selection:text-noel-red">
+<body class="bg-noel-cream text-slate-900 min-h-screen antialiased touch-manipulation selection:bg-noel-red/15 selection:text-noel-red">
 
+  <div class="sticky top-0 z-30 shadow-md">
   <!-- En-tête principal -->
-  <header class="bg-sapin-900 text-white border-b border-white/10 sticky top-0 z-30 shadow-md">
+  <header class="bg-sapin-900 text-white border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-11 h-11 rounded-2xl bg-noel-red flex items-center justify-center shadow-inner shrink-0" aria-hidden="true">
@@ -108,7 +111,7 @@
   </header>
 
   <!-- Compteur d'estimatif du budget permanent en haut -->
-  <section id="permanent-budget-bar" aria-label="Estimatif du budget en direct" class="bg-sapin-800/95 text-white border-b border-white/10 sticky top-[70px] z-20 shadow-xs">
+  <section id="permanent-budget-bar" aria-label="Estimatif du budget en direct" class="bg-sapin-800/95 text-white border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
       <div class="flex items-center gap-2 flex-wrap">
         <span class="font-extrabold uppercase tracking-wider text-[11px] px-2.5 py-0.5 rounded-full bg-noel-gold/20 text-noel-gold border border-noel-gold/30">
@@ -131,6 +134,7 @@
       </div>
     </div>
   </section>
+  </div>
 
   <!-- Bandeau de notification non bloquant -->
   <div class="max-w-7xl mx-auto px-4 pt-4">
@@ -475,6 +479,7 @@
       </div>
     </div>
   </section>
+  </div>
 
   <!-- MODALE MODE D'EMPLOI (#tutorialModal — masquée par défaut au chargement) -->
   <div id="tutorialModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -698,7 +703,7 @@
           profiles: ['commun', 'marc', 'luc'],
           art: 'magnet',
           photoRef: 'Idée Cécile • Shopee MY',
-          imageUrl: '',
+          imageUrl: 'images/cecile-pixel-blocks-minecraft-tnt.jpg',
           bgClass: 'from-red-100 to-emerald-50',
           tagClass: 'bg-red-100 text-red-900',
           options: [
@@ -717,7 +722,7 @@
           profiles: ['commun', 'luc', 'marc'],
           art: 'sport',
           photoRef: 'Idée Cécile • Shopee MY',
-          imageUrl: '',
+          imageUrl: 'images/cecile-ballon-aeroglisseur-hover-ball.jpg',
           bgClass: 'from-cyan-100 to-sky-50',
           tagClass: 'bg-cyan-100 text-cyan-900',
           options: [
@@ -736,7 +741,7 @@
           profiles: ['commun', 'luc', 'marc'],
           art: 'sport',
           photoRef: 'Idée Cécile',
-          imageUrl: '',
+          imageUrl: 'images/cecile-trampoline-interieur.jpg',
           bgClass: 'from-emerald-100 to-amber-50',
           tagClass: 'bg-emerald-100 text-emerald-900',
           options: [
@@ -753,7 +758,7 @@
           profiles: ['commun', 'marc', 'luc'],
           art: 'sport',
           photoRef: 'Idée Cécile',
-          imageUrl: '',
+          imageUrl: 'images/cecile-parcours-ninja.jpg',
           bgClass: 'from-orange-100 to-red-50',
           tagClass: 'bg-orange-100 text-orange-900',
           options: [
@@ -769,7 +774,7 @@
           profiles: ['commun', 'marc', 'luc'],
           art: 'gift',
           photoRef: 'Idée Cécile • Sortie famille',
-          imageUrl: '',
+          imageUrl: 'images/cecile-entree-parc.jpg',
           bgClass: 'from-sky-100 to-indigo-50',
           tagClass: 'bg-sky-100 text-sky-900',
           options: [
@@ -786,7 +791,7 @@
           profiles: ['commun', 'marc', 'luc'],
           art: 'gift',
           photoRef: 'Idée Cécile • Sortie famille',
-          imageUrl: '',
+          imageUrl: 'images/cecile-restau-grill.webp',
           bgClass: 'from-amber-100 to-rose-50',
           tagClass: 'bg-amber-100 text-amber-900',
           options: [
@@ -802,7 +807,7 @@
           profiles: ['luc'],
           art: 'dice',
           photoRef: 'Idée Cécile • Shopee MY',
-          imageUrl: '',
+          imageUrl: 'images/cecile-console-pop-it-simon-luc.jpg',
           bgClass: 'from-yellow-100 to-pink-50',
           tagClass: 'bg-yellow-100 text-yellow-900',
           options: [
@@ -821,7 +826,7 @@
           profiles: ['commun', 'luc', 'marc'],
           art: 'audio',
           photoRef: 'Idée Cécile',
-          imageUrl: '',
+          imageUrl: 'images/cecile-histoires-lunii.jpg',
           bgClass: 'from-teal-100 to-amber-50',
           tagClass: 'bg-teal-100 text-teal-900',
           options: [
@@ -838,7 +843,7 @@
           profiles: ['marc', 'commun', 'luc'],
           art: 'science',
           photoRef: 'Idée Cécile',
-          imageUrl: '',
+          imageUrl: 'images/cecile-microscope.jpg',
           bgClass: 'from-indigo-100 to-cyan-50',
           tagClass: 'bg-indigo-100 text-indigo-900',
           options: [
@@ -855,7 +860,7 @@
           profiles: ['marc', 'luc', 'commun'],
           art: 'science',
           photoRef: 'Idée Cécile',
-          imageUrl: '',
+          imageUrl: 'images/cecile-kit-fouille-archeologique.jpg',
           bgClass: 'from-amber-100 to-orange-50',
           tagClass: 'bg-amber-100 text-amber-900',
           options: [
@@ -872,7 +877,7 @@
           profiles: ['commun', 'marc', 'luc'],
           art: 'palette',
           photoRef: 'Idée Cécile • 3 liens Shopee MY',
-          imageUrl: '',
+          imageUrl: 'images/cecile-feutres-acryliques.jpg',
           bgClass: 'from-fuchsia-100 to-amber-50',
           tagClass: 'bg-fuchsia-100 text-fuchsia-900',
           options: [
@@ -898,7 +903,7 @@
           profiles: ['marc', 'commun'],
           art: 'rocket',
           photoRef: 'Photo 1 • Étiquette RM 299',
-          imageUrl: '',
+          imageUrl: 'images/lego-city-60505-mix-match.jpg',
           bgClass: 'from-yellow-100 to-sky-50',
           tagClass: 'bg-yellow-100 text-yellow-900',
           options: [
@@ -917,7 +922,7 @@
           profiles: ['commun', 'marc', 'luc'],
           art: 'car',
           photoRef: 'Photo 1 • Étiquette RM 239',
-          imageUrl: '',
+          imageUrl: 'images/lego-city-60497-car-wash.jpg',
           bgClass: 'from-sky-100 to-emerald-50',
           tagClass: 'bg-sky-100 text-sky-900',
           options: [
@@ -936,7 +941,7 @@
           profiles: ['commun', 'marc', 'luc'],
           art: 'blocks',
           photoRef: 'Photo 2 • Rayon LEGO City',
-          imageUrl: '',
+          imageUrl: 'images/lego-city-chantier-60494.jpg',
           bgClass: 'from-orange-100 to-amber-50',
           tagClass: 'bg-orange-100 text-orange-900',
           options: [
@@ -956,7 +961,7 @@
           profiles: ['marc', 'commun'],
           art: 'blocks',
           photoRef: 'Photo 2 • Rayon LEGO City',
-          imageUrl: '',
+          imageUrl: 'images/lego-city-train-photo2.jpg',
           bgClass: 'from-amber-100 to-sky-50',
           tagClass: 'bg-amber-100 text-amber-900',
           options: [
@@ -975,7 +980,7 @@
           profiles: ['commun', 'marc'],
           art: 'blocks',
           photoRef: 'Photo 3 • Creator 3-en-1 (9+)',
-          imageUrl: '',
+          imageUrl: 'images/lego-creator-chateau-31168.png',
           bgClass: 'from-indigo-100 to-slate-50',
           tagClass: 'bg-indigo-100 text-indigo-900',
           options: [
@@ -995,7 +1000,7 @@
           profiles: ['commun', 'marc'],
           art: 'gift',
           photoRef: 'Photo 3 • Creator 3-en-1 (9+)',
-          imageUrl: '',
+          imageUrl: 'images/lego-creator-pirate-31387.jpg',
           bgClass: 'from-teal-100 to-sky-50',
           tagClass: 'bg-teal-100 text-teal-900',
           options: [
@@ -1015,7 +1020,7 @@
           profiles: ['marc', 'luc', 'commun'],
           art: 'dragon',
           photoRef: 'Photo 3 • Creator 3-en-1 (7+/8+/9+)',
-          imageUrl: '',
+          imageUrl: 'images/lego-creator-animaux-photo3.jpg',
           bgClass: 'from-amber-100 to-emerald-50',
           tagClass: 'bg-amber-100 text-amber-900',
           options: [
@@ -1034,7 +1039,7 @@
           profiles: ['luc'],
           art: 'blocks',
           photoRef: 'Photo 4 • LEGO Bluey (5+)',
-          imageUrl: '',
+          imageUrl: 'images/lego-bluey-11217-famille.jpg',
           bgClass: 'from-cyan-100 to-sky-50',
           tagClass: 'bg-cyan-100 text-cyan-900',
           options: [
@@ -1053,7 +1058,7 @@
           profiles: ['luc', 'commun'],
           art: 'blocks',
           photoRef: 'Photo 4 • LEGO Bluey (4+)',
-          imageUrl: '',
+          imageUrl: 'images/lego-bluey-11203-maison.jpg',
           bgClass: 'from-sky-100 to-amber-50',
           tagClass: 'bg-sky-100 text-sky-900',
           options: [
@@ -1072,7 +1077,7 @@
           profiles: ['marc', 'luc', 'commun'],
           art: 'rocket',
           photoRef: 'Photo 5 • Vitrine LEGO City',
-          imageUrl: '',
+          imageUrl: 'images/lego-city-helico-bateau-photo5.jpg',
           bgClass: 'from-sky-100 to-cyan-50',
           tagClass: 'bg-sky-100 text-sky-900',
           options: [
@@ -1091,7 +1096,7 @@
           profiles: ['marc', 'commun'],
           art: 'rocket',
           photoRef: 'Photo 7 • Star Wars (6+ / 10+)',
-          imageUrl: '',
+          imageUrl: 'images/lego-star-wars-75456-40806-photo7.jpg',
           bgClass: 'from-slate-200 to-red-50',
           tagClass: 'bg-slate-200 text-slate-900',
           options: [
@@ -1110,7 +1115,7 @@
           profiles: ['marc'],
           art: 'dragon',
           photoRef: 'Photo 8 • Ninjago Dragons Rising (7+)',
-          imageUrl: '',
+          imageUrl: 'images/lego-ninjago-71854-cole-mech.jpg',
           bgClass: 'from-emerald-100 to-amber-50',
           tagClass: 'bg-emerald-100 text-emerald-900',
           options: [
@@ -1129,7 +1134,7 @@
           profiles: ['marc', 'commun'],
           art: 'dragon',
           photoRef: 'Photo 9 • Ninjago Legends (12+)',
-          imageUrl: '',
+          imageUrl: 'images/lego-ninjago-71870-titan-mechs.jpg',
           bgClass: 'from-red-100 to-amber-50',
           tagClass: 'bg-red-100 text-red-900',
           options: [
@@ -1148,7 +1153,7 @@
           profiles: ['marc', 'luc', 'commun'],
           art: 'blocks',
           photoRef: 'Photo 10 • Ninjago Legacy',
-          imageUrl: '',
+          imageUrl: 'images/lego-ninjago-71866-legacy.png',
           bgClass: 'from-rose-100 to-amber-50',
           tagClass: 'bg-rose-100 text-rose-900',
           options: [
@@ -1167,7 +1172,7 @@
           profiles: ['commun', 'luc', 'marc'],
           art: 'magnet',
           photoRef: 'Suggestion catalogue',
-          imageUrl: '',
+          imageUrl: 'images/tuiles-magnetiques-100.jpg',
           bgClass: 'from-fuchsia-100 to-cyan-50',
           tagClass: 'bg-fuchsia-100 text-fuchsia-900',
           options: [
@@ -1190,7 +1195,7 @@
           ageTag: '7+ ans',
           profiles: ['marc'],
           art: 'bolt',
-          imageUrl: '',
+          imageUrl: 'images/fig-marvel-legends-articulees.jpg',
           bgClass: 'from-red-100 to-rose-50',
           tagClass: 'bg-red-100 text-red-900',
           options: [
@@ -1209,7 +1214,7 @@
           ageTag: '7+ ans',
           profiles: ['marc'],
           art: 'rocket',
-          imageUrl: '',
+          imageUrl: 'images/fig-star-wars-black-series.jpg',
           bgClass: 'from-slate-200 to-indigo-50',
           tagClass: 'bg-slate-200 text-slate-900',
           options: [
@@ -1228,7 +1233,7 @@
           ageTag: '5-7 ans',
           profiles: ['marc', 'luc'],
           art: 'gift',
-          imageUrl: '',
+          imageUrl: 'images/fig-harry-potter-wizarding-world.jpg',
           bgClass: 'from-purple-100 to-amber-50',
           tagClass: 'bg-purple-100 text-purple-900',
           options: [
@@ -1247,7 +1252,7 @@
           ageTag: '5-7 ans',
           profiles: ['marc', 'luc'],
           art: 'bolt',
-          imageUrl: '',
+          imageUrl: 'images/pokemon-ceinture-clip-n-go.jpg',
           bgClass: 'from-yellow-100 to-red-50',
           tagClass: 'bg-yellow-100 text-yellow-900',
           options: [
@@ -1266,7 +1271,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'luc', 'marc'],
           art: 'gift',
-          imageUrl: '',
+          imageUrl: 'images/playmobil-multifigurines-et-bateau.jpg',
           bgClass: 'from-sky-100 to-emerald-50',
           tagClass: 'bg-sky-100 text-sky-900',
           options: [
@@ -1285,7 +1290,7 @@
           ageTag: '4-5 ans',
           profiles: ['luc'],
           art: 'dice',
-          imageUrl: '',
+          imageUrl: 'images/jeu-mon-premier-carcassonne.jpg',
           bgClass: 'from-emerald-100 to-amber-50',
           tagClass: 'bg-emerald-100 text-emerald-900',
           options: [
@@ -1303,7 +1308,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'marc'],
           art: 'dice',
-          imageUrl: '',
+          imageUrl: 'images/jeu-karak-donjon.png',
           bgClass: 'from-purple-100 to-indigo-50',
           tagClass: 'bg-purple-100 text-purple-900',
           options: [
@@ -1321,7 +1326,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'marc', 'luc'],
           art: 'bolt',
-          imageUrl: '',
+          imageUrl: 'images/jeu-dobble-pokemon.jpg',
           bgClass: 'from-yellow-100 to-rose-50',
           tagClass: 'bg-yellow-100 text-yellow-900',
           options: [
@@ -1339,7 +1344,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'luc', 'marc'],
           art: 'dice',
-          imageUrl: '',
+          imageUrl: 'images/jeu-rhino-hero-super-battle.webp',
           bgClass: 'from-sky-100 to-purple-50',
           tagClass: 'bg-sky-100 text-sky-900',
           options: [
@@ -1357,7 +1362,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'marc', 'luc'],
           art: 'car',
-          imageUrl: '',
+          imageUrl: 'images/circuit-electrique-carrera.jpg',
           bgClass: 'from-red-100 to-amber-50',
           tagClass: 'bg-red-100 text-red-900',
           options: [
@@ -1378,7 +1383,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'luc', 'marc'],
           art: 'car',
-          imageUrl: '',
+          imageUrl: 'images/circuit-non-electrique-hot-wheels.jpg',
           bgClass: 'from-orange-100 to-sky-50',
           tagClass: 'bg-orange-100 text-orange-900',
           options: [
@@ -1398,7 +1403,7 @@
           ageTag: '4-5 ans',
           profiles: ['luc'],
           art: 'car',
-          imageUrl: '',
+          imageUrl: 'images/piste-cascade-luc-5ans.jpg',
           bgClass: 'from-amber-100 to-yellow-50',
           tagClass: 'bg-amber-100 text-amber-900',
           options: [
@@ -1418,7 +1423,7 @@
           ageTag: '7+ ans',
           profiles: ['marc'],
           art: 'book',
-          imageUrl: '',
+          imageUrl: 'images/bd-mortelle-adele-marc.jpg',
           bgClass: 'from-rose-100 to-amber-50',
           tagClass: 'bg-rose-100 text-rose-900',
           options: [
@@ -1437,7 +1442,7 @@
           ageTag: '7+ ans',
           profiles: ['marc'],
           art: 'dragon',
-          imageUrl: '',
+          imageUrl: 'images/bd-legendaires-parodia-marc.jpg',
           bgClass: 'from-indigo-100 to-purple-50',
           tagClass: 'bg-indigo-100 text-indigo-900',
           options: [
@@ -1456,7 +1461,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'marc'],
           art: 'book',
-          imageUrl: '',
+          imageUrl: 'images/bd-asterix-commun.jpg',
           bgClass: 'from-amber-100 to-red-50',
           tagClass: 'bg-amber-100 text-amber-900',
           options: [
@@ -1475,7 +1480,7 @@
           ageTag: '4-5 ans',
           profiles: ['luc'],
           art: 'book',
-          imageUrl: '',
+          imageUrl: 'images/bd-idefix-anuki-petit-poilu-luc.jpg',
           bgClass: 'from-sky-100 to-emerald-50',
           tagClass: 'bg-sky-100 text-sky-900',
           options: [
@@ -1493,7 +1498,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'marc', 'luc'],
           art: 'book',
-          imageUrl: '',
+          imageUrl: 'images/contes-ernest-celestine-cabane-magique.jpg',
           bgClass: 'from-emerald-100 to-amber-50',
           tagClass: 'bg-emerald-100 text-emerald-900',
           options: [
@@ -1512,7 +1517,7 @@
           ageTag: '4-5 ans',
           profiles: ['luc'],
           art: 'book',
-          imageUrl: '',
+          imageUrl: 'images/anglais-pete-the-cat-luc.jpg',
           bgClass: 'from-blue-100 to-sky-50',
           tagClass: 'bg-blue-100 text-blue-900',
           options: [
@@ -1531,7 +1536,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'marc', 'luc'],
           art: 'book',
-          imageUrl: '',
+          imageUrl: 'images/anglais-elephant-piggie-dog-man-fly-guy.jpg',
           bgClass: 'from-cyan-100 to-indigo-50',
           tagClass: 'bg-cyan-100 text-cyan-900',
           options: [
@@ -1550,7 +1555,7 @@
           ageTag: '5-8 ans',
           profiles: ['commun', 'luc', 'marc'],
           art: 'palette',
-          imageUrl: '',
+          imageUrl: 'images/coloriage-dessin-commun.jpg',
           bgClass: 'from-pink-100 to-amber-50',
           tagClass: 'bg-pink-100 text-pink-900',
           options: [
@@ -1699,7 +1704,7 @@
                 const base = mergedMap.get(item.id);
                 mergedMap.set(item.id, {
                   ...base,
-                  imageUrl: item.imageUrl || base.imageUrl || ''
+                  imageUrl: base.imageUrl || item.imageUrl || ''
                 });
               }
             });
@@ -1843,7 +1848,11 @@
       function sanitizeUrl(url) {
         if (typeof url !== 'string') return '#';
         const trimmed = url.trim();
-        if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
+        if (
+          trimmed.startsWith('https://') ||
+          trimmed.startsWith('http://') ||
+          /^images\/[a-zA-Z0-9._-]+$/.test(trimmed)
+        ) {
           return trimmed;
         }
         return '#';
@@ -2346,7 +2355,7 @@
 
           card.innerHTML = `
             <div>
-              <div class="relative h-36 bg-gradient-to-br ${gift.bgClass} flex items-center justify-center border-b border-slate-100 overflow-hidden">
+              <div class="relative h-44 bg-gradient-to-br ${gift.bgClass} flex items-center justify-center border-b border-slate-100 overflow-hidden">
                 ${renderProductVisual(gift)}
                 <span class="absolute top-3 right-3 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-white/95 text-slate-800 border border-slate-200/80 shadow-2xs">
                   ${escapeHtml(gift.ageTag)}
@@ -2795,18 +2804,34 @@
         renderParentsVisibilityControl();
       });
 
-      els.btnCopyWhatsapp.addEventListener('click', () => {
+      els.btnCopyWhatsapp.addEventListener('click', async () => {
+        const text = els.whatsappExportText.value;
         try {
-          els.whatsappExportText.select();
-          els.whatsappExportText.setSelectionRange(0, els.whatsappExportText.value.length);
-          document.execCommand('copy');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            els.whatsappExportText.select();
+            els.whatsappExportText.setSelectionRange(0, text.length);
+            document.execCommand('copy');
+          }
           els.copyWhatsappLabel.textContent = '✓ Copié !';
           setTimeout(() => {
             els.copyWhatsappLabel.textContent = 'Copier le message';
           }, 2000);
           showToast('Message WhatsApp copié dans le presse-papiers.', 'success');
         } catch (_) {
-          showToast('Sélectionne le texte puis copie-le manuellement.', 'info');
+          try {
+            els.whatsappExportText.select();
+            els.whatsappExportText.setSelectionRange(0, text.length);
+            document.execCommand('copy');
+            els.copyWhatsappLabel.textContent = '✓ Copié !';
+            setTimeout(() => {
+              els.copyWhatsappLabel.textContent = 'Copier le message';
+            }, 2000);
+            showToast('Message WhatsApp copié dans le presse-papiers.', 'success');
+          } catch (__) {
+            showToast('Sélectionne le texte puis copie-le manuellement.', 'info');
+          }
         }
       });
 
